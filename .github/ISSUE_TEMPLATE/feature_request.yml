@@ -1,0 +1,33 @@
+name: Feature request
+description: Suggest a mission, mechanic or improvement
+title: "[Idea]: "
+labels: ["enhancement"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Ideas are welcome. Please keep them inside the simulation boundary: no real shells, real hosts, real scanning or real credentials.
+  - type: textarea
+    id: problem
+    attributes:
+      label: What is missing or awkward today?
+    validations:
+      required: true
+  - type: textarea
+    id: proposal
+    attributes:
+      label: What would you like to see?
+      description: If it is a mission, sketch the objective facts it would discover and the report question it ends with.
+    validations:
+      required: true
+  - type: textarea
+    id: alternatives
+    attributes:
+      label: Alternatives considered
+  - type: checkboxes
+    id: boundary
+    attributes:
+      label: Simulation boundary
+      options:
+        - label: This idea needs no real commands, network access, or real credentials.
+          required: true

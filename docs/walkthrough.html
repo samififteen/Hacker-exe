@@ -1,0 +1,900 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<title>Hacker.exe — Walkthrough &amp; Solution Guide</title>
+<style>
+  @page { size: A4; margin: 17mm 15mm 19mm 15mm; }
+  @page :first { margin: 0; }
+
+  :root {
+    --ink: #16202b;
+    --muted: #5b6b7c;
+    --line: #d8e2ec;
+    --accent: #b45309;
+    --accent-soft: #fdf3e2;
+    --green: #0b7a4b;
+    --cyan: #0e7490;
+  }
+
+  * { box-sizing: border-box; }
+  html, body { margin: 0; padding: 0; }
+  body {
+    font-family: "Segoe UI", "Inter", Arial, sans-serif;
+    color: var(--ink);
+    font-size: 10.4pt;
+    line-height: 1.58;
+    -webkit-print-color-adjust: exact;
+    print-color-adjust: exact;
+  }
+  p { margin: 0 0 8pt; }
+  ul, ol { margin: 0 0 9pt; padding-left: 18pt; }
+  li { margin-bottom: 3pt; }
+
+  /* cover */
+  .cover {
+    width: 210mm; height: 296mm;
+    background:
+      radial-gradient(circle at 78% 16%, rgba(251,191,36,0.18), transparent 44%),
+      radial-gradient(circle at 10% 88%, rgba(57,255,20,0.12), transparent 46%),
+      #060a0e;
+    color: #e9fff2;
+    padding: 26mm 22mm;
+    display: flex; flex-direction: column; justify-content: space-between;
+    page-break-after: always; overflow: hidden; position: relative;
+  }
+  .cover::after {
+    content: ""; position: absolute; inset: 0;
+    background-image: repeating-linear-gradient(0deg, rgba(251,191,36,0.05) 0 1px, transparent 1px 4px);
+  }
+  .cover-top { display: flex; justify-content: space-between; font-size: 8.5pt; letter-spacing: 0.22em; text-transform: uppercase; color: #f5c66b; }
+  .cover-badge { border: 1px solid rgba(251,191,36,0.5); padding: 4pt 8pt; border-radius: 2pt; }
+  .cover h1 { font-size: 40pt; line-height: 1.03; margin: 0 0 6mm; letter-spacing: -1.1pt; color: #fff8ea; }
+  .cover h1 span { color: #fbbf24; }
+  .cover .kicker { font-family: Consolas, monospace; font-size: 10pt; color: #f5c66b; letter-spacing: 0.18em; text-transform: uppercase; margin-bottom: 7mm; }
+  .cover .sub { font-size: 14pt; color: #c8d6cc; max-width: 148mm; line-height: 1.45; }
+  .cover .rule { width: 46mm; height: 2pt; background: #fbbf24; margin: 9mm 0; }
+  .cover .warn { border-left: 3pt solid #fb7185; background: rgba(251,113,133,0.08); padding: 4mm 5mm; max-width: 150mm; font-size: 10pt; color: #ffd9df; }
+  .cover .meta { display: grid; grid-template-columns: 1fr 1fr; gap: 5mm 8mm; font-size: 9pt; color: #a8b8ae; }
+  .cover .meta b { display: block; color: #fff8ea; font-size: 10pt; }
+  .cover-foot { font-family: Consolas, monospace; font-size: 8pt; color: #7d8a80; border-top: 1px solid rgba(251,191,36,0.2); padding-top: 4mm; margin-top: 8mm; }
+
+  /* headings */
+  h1.section {
+    font-size: 19pt; line-height: 1.15; margin: 11mm 0 5mm; padding-bottom: 3mm;
+    border-bottom: 2px solid var(--line); color: #0b1620; letter-spacing: -0.3pt;
+    page-break-after: avoid;
+  }
+  h1.section .num {
+    display: inline-block; font-family: Consolas, monospace; font-size: 10pt; color: #1a1206;
+    background: #fbbf24; padding: 2pt 6pt; border-radius: 2pt; vertical-align: 4pt;
+    margin-right: 8pt;
+  }
+  h2 { font-size: 12.6pt; margin: 7mm 0 2.5mm; color: #6b3f08; page-break-after: avoid; }
+  h2::before { content: "▸ "; color: #d97706; }
+  h3 { font-size: 10.6pt; margin: 0 0 1.5mm; color: #14304a; }
+  .lead { font-size: 11.2pt; color: #2c3e50; }
+
+  .section-block { page-break-before: auto; }
+  .section-block.newpage { page-break-before: always; }
+  .section-block.newpage h1.section { margin-top: 0; }
+
+  /* steps */
+  .step { display: flex; gap: 4mm; margin: 0 0 5mm; page-break-inside: avoid; }
+  .badge {
+    flex: 0 0 9mm; width: 9mm; height: 9mm; border-radius: 50%;
+    background: #fbbf24; color: #221703; font-weight: 800; font-size: 12pt;
+    display: flex; align-items: center; justify-content: center;
+    margin-top: 1mm;
+  }
+  .step-body { flex: 1; min-width: 0; }
+
+  .do {
+    display: flex; align-items: baseline; gap: 2mm; flex-wrap: wrap;
+    border: 1px solid #e3d5bd; background: #fffaf0; padding: 2.2mm 3mm;
+    border-radius: 3pt; margin: 2mm 0; font-size: 9.6pt;
+  }
+  .do .tag {
+    font-family: Consolas, monospace; font-size: 7.4pt; letter-spacing: 0.12em;
+    background: #f59e0b; color: #1a1206; padding: 1pt 4pt; border-radius: 2pt;
+  }
+  .do.click .tag { background: #0e7490; color: #eafcff; }
+  .do.note .tag { background: #334155; color: #e2e8f0; }
+  .do code { font-family: Consolas, monospace; font-size: 9.4pt; background: none; padding: 0; color: #0b3d2a; font-weight: 600; }
+  .do .hint { color: var(--muted); font-size: 8.8pt; }
+
+  code { font-family: Consolas, monospace; font-size: 8.8pt; background: #eef4f8; color: #0b4a33; padding: 0.5pt 3pt; border-radius: 2pt; }
+  pre {
+    background: #08111a; color: #a7f3d0; font-family: Consolas, monospace; font-size: 8.4pt;
+    line-height: 1.5; padding: 3.5mm 4.5mm; border-radius: 3pt; margin: 2mm 0 4mm;
+    white-space: pre-wrap; border-left: 3pt solid #39ff14; page-break-inside: avoid;
+  }
+  pre code { background: none; color: inherit; padding: 0; font-size: inherit; }
+
+  figure { margin: 3mm 0 5mm; page-break-inside: avoid; }
+  figure img { width: 100%; border: 1px solid #c8d4e0; border-radius: 2pt; display: block; }
+  figcaption { font-size: 8.2pt; color: var(--muted); margin-top: 1.8mm; }
+  figcaption b { color: #22364a; }
+
+  .callout { border-left: 3pt solid #d97706; background: var(--accent-soft); padding: 3.5mm 4.5mm; margin: 3mm 0 5mm; border-radius: 0 3pt 3pt 0; page-break-inside: avoid; }
+  .callout .label { font-family: Consolas, monospace; font-size: 7.6pt; text-transform: uppercase; letter-spacing: 0.14em; color: #b45309; display: block; margin-bottom: 1.5mm; }
+  .callout p:last-child { margin-bottom: 0; }
+  .callout.green { border-left-color: var(--green); background: #f2fbf6; }
+  .callout.green .label { color: var(--green); }
+  .callout.blue { border-left-color: var(--cyan); background: #eef8fc; }
+  .callout.blue .label { color: var(--cyan); }
+
+  table { width: 100%; border-collapse: collapse; margin: 2mm 0 5mm; font-size: 8.9pt; page-break-inside: auto; }
+  thead { display: table-header-group; }
+  tr { page-break-inside: avoid; }
+  th { background: #1c2430; color: #ffe9c0; text-align: left; padding: 5pt 6pt; font-size: 8.3pt; border: 1px solid #1c2430; }
+  td { padding: 4.6pt 6pt; border: 1px solid var(--line); vertical-align: top; }
+  tbody tr:nth-child(even) td { background: #faf7f1; }
+  td.mono, th.mono { font-family: Consolas, monospace; font-size: 8.2pt; }
+
+  .toc-line { display: flex; align-items: baseline; gap: 3mm; padding: 2.4mm 0; border-bottom: 1px dotted #dbe5ee; font-size: 10.4pt; }
+  .toc-line .n { font-family: Consolas, monospace; color: #b45309; width: 10mm; }
+  .toc-line .t { flex: 1; }
+  .toc-line .d { color: var(--muted); font-size: 8.4pt; }
+
+  .kpis { display: flex; gap: 4mm; margin: 3mm 0 6mm; }
+  .kpi { flex: 1; border: 1px solid var(--line); border-radius: 2pt; padding: 3mm; text-align: center; background: #fffdf8; }
+  .kpi .v { font-family: Consolas, monospace; font-size: 17pt; color: #b45309; display: block; }
+  .kpi .l { font-size: 7.6pt; text-transform: uppercase; letter-spacing: 0.1em; color: var(--muted); }
+
+  .small { font-size: 8.7pt; color: var(--muted); }
+  .avoid { page-break-inside: avoid; }
+  .objective-list li { margin-bottom: 4pt; }
+
+  .mission-head { display: flex; align-items: baseline; justify-content: space-between; gap: 4mm; border-bottom: 1px solid var(--line); padding-bottom: 2mm; margin-bottom: 3mm; }
+  .mission-head .chip { font-family: Consolas, monospace; font-size: 7.8pt; border: 1px solid #d6c3a4; padding: 1pt 5pt; border-radius: 2pt; color: #8a5a08; background: #fff7e8; }
+</style>
+</head>
+<body>
+
+<!-- ================= COVER ================= -->
+<div class="cover">
+  <div class="cover-top">
+    <div>Player Walkthrough &amp; Solution Guide</div>
+    <div class="cover-badge">v1.0 · Dec 2026</div>
+  </div>
+
+  <div>
+    <div class="kicker">// step-by-step, with screenshots</div>
+    <h1>Hacker<span>.exe</span><br>Walkthrough</h1>
+    <div class="rule"></div>
+    <div class="sub">Every mission, every command and every answer — in the order you actually do them, with the real interface captured at each stage.</div>
+    <div class="warn" style="margin-top:10mm"><strong>Spoilers.</strong> This guide gives away every password, passphrase and report answer. Use it when you are stuck, or follow it end-to-end as a guided tour.</div>
+  </div>
+
+  <div>
+    <div class="meta">
+      <div><b>Scope</b>All five missions, 100% completion</div>
+      <div><b>Format</b>13 screenshots at 1440×900</div>
+      <div><b>Time</b>45–75 minutes end to end</div>
+      <div><b>Prerequisite</b>The app running at 127.0.0.1:5173</div>
+    </div>
+    <div class="cover-foot">HACKER.EXE // everything in the simulation is fictional. No real host is contacted at any point.</div>
+  </div>
+</div>
+
+<!-- ================= TOC ================= -->
+<div class="section-block newpage">
+  <h1 class="section"><span class="num">00</span>What this guide is</h1>
+  <p class="lead">This is a separate, player-facing companion to the technical documentation. It walks the campaign in order: where to click, what to type, what you should see, and why the answer is the answer.</p>
+
+  <div class="toc-line"><span class="n">01</span><span class="t">Before you start</span><span class="d">Running the app, controls, resetting</span></div>
+  <div class="toc-line"><span class="n">02</span><span class="t">Interface tour</span><span class="d">Landing, dashboard, workstation, sidebar</span></div>
+  <div class="toc-line"><span class="n">03</span><span class="t">How progress works</span><span class="d">Facts, objectives, reports — the loop</span></div>
+  <div class="toc-line"><span class="n">04</span><span class="t">Mission 1 — The Forgotten Server</span><span class="d">Scan → inspect → Caesar → connect → report</span></div>
+  <div class="toc-line"><span class="n">05</span><span class="t">Mission 2 — The Encrypted Archive</span><span class="d">Files → metadata → base64 → decrypt</span></div>
+  <div class="toc-line"><span class="n">06</span><span class="t">Mission 3 — Operation Ghost Signal</span><span class="d">Mesh → logs → beacon → trace</span></div>
+  <div class="toc-line"><span class="n">07</span><span class="t">Mission 4 — Digital Forensics</span><span class="d">Auth logs → timeline → findings</span></div>
+  <div class="toc-line"><span class="n">08</span><span class="t">Mission 5 — The Final Protocol</span><span class="d">Mirror core → Vigenère → final vault</span></div>
+  <div class="toc-line"><span class="n">09</span><span class="t">All answers at a glance</span><span class="d">Reports, passwords, keys</span></div>
+  <div class="toc-line"><span class="n">10</span><span class="t">100% completion checklist</span><span class="d">Ranks, achievements, secrets</span></div>
+  <div class="toc-line"><span class="n">11</span><span class="t">Troubleshooting</span><span class="d">When a command or objective will not cooperate</span></div>
+
+  <h2>How to read the boxes</h2>
+  <div class="do"><span class="tag">TYPE</span> <code>scan 10.0.4.0/24</code> <span class="hint">— type this into the terminal, then press Enter</span></div>
+  <div class="do click"><span class="tag">CLICK</span> Missions in the left sidebar</div>
+  <div class="do note"><span class="tag">WHY</span> <span class="hint">the reasoning behind the step, so you can solve the next one alone</span></div>
+
+  <p>Every screenshot was captured from the running application at 1440×900 while actually completing the mission. Progress values and generated forensic details may differ in your own run — that is expected.</p>
+</div>
+
+<!-- ================= 01 BEFORE ================= -->
+<div class="section-block newpage">
+  <h1 class="section"><span class="num">01</span>Before you start</h1>
+
+  <h2>Run the app</h2>
+  <p>From a terminal in the project folder:</p>
+  <pre><code>npm install
+npm run dev</code></pre>
+  <p>Open <strong>http://localhost:5173</strong>. The first load takes a moment while Vite pre-bundles dependencies; after that, navigation is instant.</p>
+
+  <h2>Controls you will use constantly</h2>
+  <table>
+    <thead><tr><th style="width:32%">Control</th><th>What it does</th></tr></thead>
+    <tbody>
+      <tr><td><strong>Left sidebar</strong></td><td>Moves between Dashboard, Terminal, Missions, Network, Cipher Lab, Forensics, Rankings and Settings. This is the primary navigation.</td></tr>
+      <tr><td><strong>Terminal window</strong></td><td>Click inside it, then type. <code>Enter</code> runs the command.</td></tr>
+      <tr><td><code>Tab</code></td><td>Completes commands, paths, host names and log flags.</td></tr>
+      <tr><td><code>↑</code> / <code>↓</code></td><td>Walks the command history of that session.</td></tr>
+      <tr><td><code>Ctrl</code> + <code>L</code></td><td>Clears the terminal screen (useful before screenshots).</td></tr>
+      <tr><td><code>Ctrl</code> + <code>C</code></td><td>Cancels the line you are typing.</td></tr>
+      <tr><td>Window title bar</td><td>Drag to move; double-click to maximise; buttons minimise, maximise, close.</td></tr>
+    </tbody>
+  </table>
+
+  <h2>A clean start</h2>
+  <p>Progress is stored in your browser under <code>hacker.exe.save.v1</code>. To replay the campaign from zero, use <strong>Settings → Reset progress</strong>. This keeps your theme and audio preferences but clears XP, facts and missions.</p>
+
+  <div class="callout blue">
+    <span class="label">If you are following along on a fresh save</span>
+    <p>The first mission is unlocked automatically. Later missions unlock only when the previous one is fully completed, including its written report — so do not skip the report steps.</p>
+  </div>
+</div>
+
+<!-- ================= 02 TOUR ================= -->
+<div class="section-block newpage">
+  <h1 class="section"><span class="num">02</span>Interface tour</h1>
+
+  <div class="step">
+    <div class="badge">1</div>
+    <div class="step-body">
+      <h3>Start at the landing page</h3>
+      <p>The landing page is the fiction notice and the entry point. Read the “simulation boundaries” list if you want to confirm that nothing here touches a real system.</p>
+      <div class="do click"><span class="tag">CLICK</span> <strong>START SIMULATION</strong> in the hero, or <strong>ENTER</strong> in the top-right corner.</div>
+      <figure>
+        <img src="screenshots/guide/01-landing.png" alt="Landing page" />
+        <figcaption><b>Figure 1.</b> The landing page. Both “START SIMULATION” and the small “ENTER” button open the dashboard.</figcaption>
+      </figure>
+    </div>
+  </div>
+
+  <div class="step">
+    <div class="badge">2</div>
+    <div class="step-body">
+      <h3>Read the dashboard once, then leave it</h3>
+      <p>The dashboard shows your rank, XP, the next objective and recent activity. You do not need to configure anything here — it is a status view.</p>
+      <figure>
+        <img src="screenshots/guide/02-dashboard.png" alt="Operator dashboard" />
+        <figcaption><b>Figure 2.</b> The operator dashboard. The left rail is the navigation you will use for the rest of the game.</figcaption>
+      </figure>
+      <div class="do note"><span class="tag">WHY</span> <span class="hint">XP and rank are consequences of evidence, not settings. Ignore them and focus on objectives.</span></div>
+    </div>
+  </div>
+
+  <div class="step">
+    <div class="badge">3</div>
+    <div class="step-body">
+      <h3>Meet the workstation</h3>
+      <p><strong>Terminal</strong> opens a multi-window desktop. The large window at the top-left is your shell. Around it: mission control (current objectives), network overview (discovered hosts), system status, activity log and operator profile.</p>
+      <div class="do click"><span class="tag">CLICK</span> Terminal in the sidebar.</div>
+      <figure>
+        <img src="screenshots/guide/03-workspace.png" alt="Workstation layout" />
+        <figcaption><b>Figure 3.</b> The workstation at first boot. Mission control already lists the Mission 1 objectives.</figcaption>
+      </figure>
+      <div class="do note"><span class="tag">WHY</span> <span class="hint">The mission panel is your live checklist. You can work entirely from it without opening the Missions page — but the Missions page is where reports are filed.</span></div>
+    </div>
+  </div>
+</div>
+
+<!-- ================= 03 LOOP ================= -->
+<div class="section-block newpage">
+  <h1 class="section"><span class="num">03</span>How progress works</h1>
+
+  <p class="lead">Every mission is a chain of evidence. A command or a solved puzzle produces a “fact”; the fact ticks an objective; when every objective is ticked you may file a written report; the report closes the mission and unlocks the next one.</p>
+
+  <div class="kpis">
+    <div class="kpi"><span class="v">1</span><span class="l">Discover evidence</span></div>
+    <div class="kpi"><span class="v">2</span><span class="l">Tick objectives</span></div>
+    <div class="kpi"><span class="v">3</span><span class="l">File the report</span></div>
+    <div class="kpi"><span class="v">4</span><span class="l">Unlock the next act</span></div>
+  </div>
+
+  <h2>Rules that will save you time</h2>
+  <ul>
+    <li><strong>Order matters in one specific way:</strong> you cannot inspect a host you have not discovered. Scan the subnet first.</li>
+    <li><strong>Reports are gated.</strong> The answer box stays disabled until every non-report objective is complete. If it is greyed out, you have missed a step — hover the checklist to see which one.</li>
+    <li><strong>Hints are built in.</strong> Each objective shows its command underneath the label, and the Missions page has an “analyst hints” drawer with three escalating clues.</li>
+    <li><strong>Nothing is missable.</strong> Every required item is reachable from the terminal and the two labs. There is no hidden item needed to finish a mission.</li>
+    <li><strong>Wrong answers are free.</strong> A rejected report costs nothing and tells you the answer does not match the evidence.</li>
+  </ul>
+
+  <div class="callout green">
+    <span class="label">The habit that solves the whole game</span>
+    <p>Read the output of every command before typing the next one. The port, the IP, the cipher shift and the suspicious account are all printed on screen. The game never requires guessing — it requires noticing.</p>
+  </div>
+
+  <h2>Where each tool lives</h2>
+  <table>
+    <thead><tr><th style="width:24%">Tool</th><th style="width:20%">Sidebar entry</th><th>Use it for</th></tr></thead>
+    <tbody>
+      <tr><td>Terminal</td><td>Terminal</td><td>Scanning, inspecting, reading files and logs, connecting, decrypting, tracing.</td></tr>
+      <tr><td>Cipher Lab</td><td>Cipher Lab</td><td>Mission ciphers, codecs, hashes, password strength, practice challenges.</td></tr>
+      <tr><td>Forensics Lab</td><td>Forensics</td><td>Mission 4's generated incident: logs, suspects, persistence event, timeline.</td></tr>
+      <tr><td>Network map</td><td>Network</td><td>Seeing discovered hosts and services; clicking a node opens its inspector.</td></tr>
+      <tr><td>Mission control</td><td>Missions</td><td>Briefs, checklist, hints and the report form.</td></tr>
+    </tbody>
+  </table>
+</div>
+
+  <h2>What mission control looks like</h2>
+  <p>The Missions page is the same checklist in a larger frame: every objective, the command hint that satisfies it, its XP value, and the report form on the right. Rows strike through as facts arrive, so you can always see exactly what is missing.</p>
+  <figure>
+    <img src="screenshots/guide/06-mission-brief.png" alt="Mission control checklist" />
+    <figcaption><b>Figure 4.</b> Mission control after the scan and inspect objectives. The first two rows are complete; the report form stays disabled until the rest are done.</figcaption>
+  </figure>
+
+<!-- ================= 04 M1 ================= -->
+<div class="section-block newpage">
+  <h1 class="section"><span class="num">04</span>Mission 1 — The Forgotten Server</h1>
+
+  <div class="mission-head">
+    <div><strong>COLD BOOT</strong> · Beginner · 5 objectives · 250 XP + 150 bonus</div>
+    <span class="chip">Answer: 5432</span>
+  </div>
+
+  <p class="lead">Goal: map the perimeter, find the forgotten database, recover its recovery phrase, authenticate, and report the port its application uses.</p>
+
+  <div class="step">
+    <div class="badge">1</div>
+    <div class="step-body">
+      <h3>Open the terminal and clear the banner</h3>
+      <div class="do click"><span class="tag">CLICK</span> inside the large terminal window.</div>
+      <div class="do"><span class="tag">TYPE</span> <code>clear</code> <span class="hint">— gives you a clean screen for the next command</span></div>
+    </div>
+  </div>
+
+  <div class="step">
+    <div class="badge">2</div>
+    <div class="step-body">
+      <h3>Scan the perimeter subnet</h3>
+      <div class="do"><span class="tag">TYPE</span> <code>scan 10.0.4.0/24</code></div>
+      <p>The scan lists six hosts. You are looking for the <strong>legacy database</strong>; the output labels it explicitly.</p>
+      <figure>
+        <img src="screenshots/guide/04-terminal-scan.png" alt="Terminal scan output" />
+        <figcaption><b>Figure 5.</b> The subnet scan. Note <code>db-01</code> at <code>10.0.4.15</code>, labelled “Legacy PostgreSQL”, and the checkmark that appears on the first objective.</figcaption>
+      </figure>
+      <div class="do note"><span class="tag">WHY</span> <span class="hint">Scanning is how hosts enter the model. Until you scan, <code>inspect db-01</code> will refuse with “no route”.</span></div>
+    </div>
+  </div>
+
+  <div class="step">
+    <div class="badge">3</div>
+    <div class="step-body">
+      <h3>Inspect the database host</h3>
+      <div class="do"><span class="tag">TYPE</span> <code>inspect db-01</code></div>
+      <p>Read the service table. The PostgreSQL service is on <strong>5432</strong> — that is your report answer, so keep it in mind. The analyst note also tells you the recovery phrase is a Caesar cipher with a shift of 4.</p>
+      <figure>
+        <img src="screenshots/guide/05-terminal-inspect.png" alt="Host inspection" />
+        <figcaption><b>Figure 6.</b> <code>inspect db-01</code> shows the open services (22 and 5432) and the shift-4 hint. Both the scan and inspect objectives are now ticked.</figcaption>
+      </figure>
+      <div class="do note"><span class="tag">WHY</span> <span class="hint">“Password authentication still enabled” tells you a password exists and <code>crack</code> is not the path — you are meant to recover the phrase, not brute-force it.</span></div>
+    </div>
+  </div>
+
+  <div class="step">
+    <div class="badge">4</div>
+    <div class="step-body">
+      <h3>Read the two story files (optional but recommended)</h3>
+      <div class="do"><span class="tag">TYPE</span> <code>cat /home/ghost/notes.txt</code></div>
+      <div class="do"><span class="tag">TYPE</span> <code>cat /etc/recovery.notice</code></div>
+      <p>These confirm the cipher and the shift. Neither is required to finish, but they are the narrative breadcrumb.</p>
+    </div>
+  </div>
+
+  <div class="step">
+    <div class="badge">5</div>
+    <div class="step-body">
+      <h3>Recover the password in the Cipher Lab</h3>
+      <div class="do click"><span class="tag">CLICK</span> <strong>Cipher Lab</strong> in the sidebar, then the <strong>missions</strong> tab at the top-right of the lab.</div>
+      <p>The <em>Recovery phrase</em> card shows <code>RIFYPE-7</code>. Shift every letter back by 4: <strong>N→R, E→I, B→F, U→Y, L→P, A→E</strong> gives <code>NEBULA-7</code>.</p>
+      <div class="do"><span class="tag">TYPE</span> <code>NEBULA-7</code> into the “recovered plaintext” field, then press <strong>Enter</strong> or click <strong>CHECK</strong>.</div>
+      <figure>
+        <img src="screenshots/guide/07-cipher-lab.png" alt="Cipher Lab mission puzzle solved" />
+        <figcaption><b>Figure 7.</b> The solved Recovery phrase card. The explanation stays on screen — useful if you want to understand the method rather than just the answer.</figcaption>
+      </figure>
+      <div class="do note"><span class="tag">WHY</span> <span class="hint">Digits and punctuation are never shifted by a Caesar cipher, which is why only the letters change.</span></div>
+    </div>
+  </div>
+
+  <div class="step">
+    <div class="badge">6</div>
+    <div class="step-body">
+      <h3>Authenticate to the database</h3>
+      <div class="do click"><span class="tag">CLICK</span> <strong>Terminal</strong> to return to the workstation.</div>
+      <div class="do"><span class="tag">TYPE</span> <code>connect db-01 --password NEBULA-7</code></div>
+      <p>A simulated session opens and the “Authenticate to db-01” objective ticks. Your XP jumps and the activity log records it.</p>
+      <figure>
+        <img src="screenshots/guide/09-terminal-access.png" alt="Successful connection" />
+        <figcaption><b>Figure 8.</b> A successful simulated login. The mission panel now shows four of five objectives complete.</figcaption>
+      </figure>
+    </div>
+  </div>
+
+  <div class="step">
+    <div class="badge">7</div>
+    <div class="step-body">
+      <h3>File the mission report</h3>
+      <div class="do click"><span class="tag">CLICK</span> <strong>Missions</strong> in the sidebar. Mission 1 is selected by default.</div>
+      <p>The question: <em>“Which service port is exposed on db-01 and used by the forgotten application?”</em></p>
+      <div class="do"><span class="tag">TYPE</span> <code>5432</code> into the answer field, then press <strong>Enter</strong> or click the send button.</div>
+      <figure>
+        <img src="screenshots/guide/10-report-answer.png" alt="Report answer entered" />
+        <figcaption><b>Figure 9.</b> The report form before submission. Note the checklist is fully green and the answer field is enabled.</figcaption>
+      </figure>
+    </div>
+  </div>
+
+  <div class="avoid">
+  <h2>What completion looks like</h2>
+  <p>Once the report is accepted, the mission card changes state: every checklist row is struck through, the protocol badge reads <em>complete</em>, and the next mission in the left-hand chain unlocks. The completion bonus is awarded at the same moment, and the activity log records both the report and the bonus.</p>
+  <figure>
+    <img src="screenshots/guide/11-report-filed.png" alt="Mission complete" />
+    <figcaption><b>Figure 10.</b> Mission 1 closed: five of five objectives, “Protocol complete”, and Mission 2 unlocked in the chain on the left.</figcaption>
+  </figure>
+
+  <div class="callout green">
+    <span class="label">Mission 1 complete</span>
+    <p>You should now have roughly 400 XP, the <em>First Contact</em>, <em>Cartographer</em> and <em>Protocol Zero</em> achievements, and Mission 2 (“The Encrypted Archive”) unlocked.</p>
+    </div>
+  </div>
+
+  <h3>Mission 1 scorecard</h3>
+  <table>
+    <thead><tr><th style="width:38%">Objective</th><th>Evidence that satisfies it</th><th style="width:12%">XP</th></tr></thead>
+    <tbody>
+      <tr><td>Map the perimeter</td><td class="mono">scan 10.0.4.0/24</td><td>25</td></tr>
+      <tr><td>Inspect the legacy database</td><td class="mono">inspect db-01</td><td>25</td></tr>
+      <tr><td>Recover the recovery phrase</td><td class="mono">puzzle:m1-password</td><td>50</td></tr>
+      <tr><td>Authenticate to db-01</td><td class="mono">connect db-01 --password NEBULA-7</td><td>50</td></tr>
+      <tr><td>Submit the mission report</td><td class="mono">5432</td><td>100</td></tr>
+      <tr><td colspan="2"><strong>Completion bonus</strong></td><td><strong>150</strong></td></tr>
+      <tr><td colspan="2"><strong>Mission total</strong></td><td><strong>400</strong></td></tr>
+    </tbody>
+  </table>
+
+</div>
+
+<!-- ================= 05 M2 ================= -->
+<div class="section-block newpage">
+  <h1 class="section"><span class="num">05</span>Mission 2 — The Encrypted Archive</h1>
+
+  <div class="mission-head">
+    <div><strong>SEALED ROOM</strong> · Beginner · 5 objectives · 275 XP + 180 bonus</div>
+    <span class="chip">Answer: 172.31.9.13</span>
+  </div>
+
+  <p class="lead">Goal: find the sealed archive in the virtual filesystem, read its metadata, recover the key from its base64 envelope, decrypt it, and report the external relay named in the memo.</p>
+
+  <div class="step">
+    <div class="badge">1</div>
+    <div class="step-body">
+      <h3>Find the vault</h3>
+      <div class="do"><span class="tag">TYPE</span> <code>ls /var/vault</code></div>
+      <div class="do"><span class="tag">TYPE</span> <code>cat /var/vault/README.md</code></div>
+      <p>The manifest explains what the archive is and ticks the first objective. It also tells you the key is “next to the lock”.</p>
+    </div>
+  </div>
+
+  <div class="step">
+    <div class="badge">2</div>
+    <div class="step-body">
+      <h3>Analyse the archive metadata</h3>
+      <div class="do"><span class="tag">TYPE</span> <code>analyze /var/vault/archive.enc</code></div>
+      <p>This prints the container metadata: cipher, key hint and payload size. That ticks the metadata objective. It also confirms the file is sealed until you supply the key.</p>
+    </div>
+  </div>
+
+  <div class="step">
+    <div class="badge">3</div>
+    <div class="step-body">
+      <h3>Recover the key</h3>
+      <div class="do"><span class="tag">TYPE</span> <code>cat /var/vault/key.b64</code></div>
+      <p>You get <code>dmF1bHQta2V5LTc3ODE=</code>. This is base64, which is an encoding, not encryption — anyone can reverse it.</p>
+      <div class="do click"><span class="tag">CLICK</span> <strong>Cipher Lab → missions</strong> and open the <em>Vault key envelope</em> card.</div>
+      <div class="do"><span class="tag">TYPE</span> <code>vault-key-7781</code> and press <strong>Enter</strong>.</div>
+      <p>Alternatively use the <strong>tools</strong> tab: method <em>Base64</em>, mode <em>decode</em>, paste the payload. Both paths produce the same key.</p>
+      <div class="do note"><span class="tag">WHY</span> <span class="hint">Base64 exists so binary data survives text transport. Seeing it next to a “secret” is itself the finding.</span></div>
+    </div>
+  </div>
+
+  <div class="step">
+    <div class="badge">4</div>
+    <div class="step-body">
+      <h3>Decrypt the archive</h3>
+      <div class="do click"><span class="tag">CLICK</span> <strong>Terminal</strong>.</div>
+      <div class="do"><span class="tag">TYPE</span> <code>decrypt /var/vault/archive.enc vault-key-7781</code></div>
+      <p>The memo prints. Read it carefully — it names the external address the ghost relay beacons to.</p>
+      <pre><code>… beacon interval 4.1–4.4s … destination 172.31.9.13 …</code></pre>
+    </div>
+  </div>
+
+  <div class="step">
+    <div class="badge">5</div>
+    <div class="step-body">
+      <h3>Report the external address</h3>
+      <div class="do click"><span class="tag">CLICK</span> <strong>Missions</strong> and select “The Encrypted Archive”.</div>
+      <div class="do"><span class="tag">TYPE</span> <code>172.31.9.13</code> and press <strong>Enter</strong>.</div>
+      <p>A correct answer awards the completion bonus and unlocks Mission 3.</p>
+    </div>
+  </div>
+
+  <div class="callout">
+    <span class="label">If the archive will not decrypt</span>
+    <p>Check the key spelling: <code>vault-key-7781</code>, all lower case with hyphens. The decoder is exact, and a trailing space from copy-paste will fail.</p>
+  </div>
+</div>
+
+<!-- ================= 06 M3 ================= -->
+<div class="section-block newpage">
+  <h1 class="section"><span class="num">06</span>Mission 3 — Operation Ghost Signal</h1>
+
+  <div class="mission-head">
+    <div><strong>DEAD AIR</strong> · Intermediate · 6 objectives · 300 XP + 220 bonus</div>
+    <span class="chip">Answer: 8443</span>
+  </div>
+
+  <p class="lead">Goal: separate one anomalous signal from a mesh full of legitimate heartbeats, trace it to its relay, inspect that relay, and report the beacon port.</p>
+
+  <div class="step">
+    <div class="badge">1</div>
+    <div class="step-body">
+      <h3>Map the sensor mesh</h3>
+      <div class="do"><span class="tag">TYPE</span> <code>scan 10.0.9.0/24</code></div>
+      <p>You will see a gateway, a telemetry sensor and a small “unknown appliance” (<code>c2-node</code>). The relay itself is not visible yet.</p>
+    </div>
+  </div>
+
+  <div class="step">
+    <div class="badge">2</div>
+    <div class="step-body">
+      <h3>Read the network log</h3>
+      <div class="do"><span class="tag">TYPE</span> <code>logs --net</code></div>
+      <p>Compare timing. The sensor beats every four seconds with almost no jitter; the suspicious flow beats at 4.1–4.4 seconds and heads east. That irregularity is the tell.</p>
+    </div>
+  </div>
+
+  <div class="step">
+    <div class="badge">3</div>
+    <div class="step-body">
+      <h3>Analyse the beacon</h3>
+      <div class="do"><span class="tag">TYPE</span> <code>analyze beacon</code></div>
+      <p>The analysis names the destination and the port. Do not guess — the command prints both.</p>
+    </div>
+  </div>
+
+  <div class="step">
+    <div class="badge">4</div>
+    <div class="step-body">
+      <h3>Trace the signal</h3>
+      <div class="do"><span class="tag">TYPE</span> <code>trace 172.31.9.13</code></div>
+      <p>The trace reveals <code>ghost-relay</code> inside the mesh and the external node <code>ext-13</code>. Both now appear on the Network page and in the overview window.</p>
+      <figure>
+        <img src="screenshots/guide/08-network.png" alt="Network topology with inspector" />
+        <figcaption><b>Figure 11.</b> The Network explorer. Hidden nodes appear only after their discovery fact exists; here <code>db-01</code> is selected and its inspector is open on the right.</figcaption>
+      </figure>
+      <div class="do note"><span class="tag">WHY</span> <span class="hint">Reconnaissance is progressive by design. A topology that showed everything at once would give away the answer.</span></div>
+    </div>
+  </div>
+
+  <div class="step">
+    <div class="badge">5</div>
+    <div class="step-body">
+      <h3>Inspect the relay</h3>
+      <div class="do"><span class="tag">TYPE</span> <code>inspect ghost-relay</code></div>
+      <p>This completes the relay objective and gives you its service list, including the beacon port you will report.</p>
+    </div>
+  </div>
+
+  <div class="step">
+    <div class="badge">6</div>
+    <div class="step-body">
+      <h3>Report the port</h3>
+      <div class="do click"><span class="tag">CLICK</span> <strong>Missions → Operation Ghost Signal</strong>.</div>
+      <div class="do"><span class="tag">TYPE</span> <code>8443</code> and press <strong>Enter</strong>.</div>
+      <p>Mission 4 unlocks. The mirror core is still hidden; it appears only after the forensic case closes.</p>
+    </div>
+  </div>
+</div>
+
+<!-- ================= 07 M4 ================= -->
+<div class="section-block newpage">
+  <h1 class="section"><span class="num">07</span>Mission 4 — Digital Forensics</h1>
+
+  <div class="mission-head">
+    <div><strong>COLD TRAIL</strong> · Advanced · 4 objectives · 275 XP + 280 bonus</div>
+    <span class="chip">Answer: 10.0.4.99</span>
+  </div>
+
+  <p class="lead">Goal: read the authentication log, solve the generated incident in the Forensics Lab, and report the source of the repeated failed root logins.</p>
+
+  <div class="step">
+    <div class="badge">1</div>
+    <div class="step-body">
+      <h3>Read the host authentication log</h3>
+      <div class="do"><span class="tag">TYPE</span> <code>logs --auth</code></div>
+      <p>Scroll the entries around 03:14. A burst of failed root logins comes from one address, followed by a success. Note that address — it is the answer to the mission report, and it is fixed in this log.</p>
+    </div>
+  </div>
+
+  <div class="step">
+    <div class="badge">2</div>
+    <div class="step-body">
+      <h3>Open the Forensics Lab</h3>
+      <div class="do click"><span class="tag">CLICK</span> <strong>Forensics</strong> in the sidebar.</div>
+      <p>The lab generates an incident from a seed stored in your save, so the case is stable across reloads but different from another player’s. Read the brief: you must name the <strong>source</strong> and the <strong>persistence event</strong>.</p>
+      <figure>
+        <img src="screenshots/guide/12-forensics.png" alt="Forensics lab with solved case" />
+        <figcaption><b>Figure 12.</b> A solved case. The failed logins, the accepted login, the <code>useradd</code>, the ownership change and the outbound TLS form one chain. Your case’s source IP may differ from this screenshot — always read your own log stream.</figcaption>
+      </figure>
+    </div>
+  </div>
+
+  <div class="step">
+    <div class="badge">3</div>
+    <div class="step-body">
+      <h3>Choose the two findings</h3>
+      <p>Work top to bottom in the log stream:</p>
+      <ol class="objective-list">
+        <li><strong>Source:</strong> the address in the repeated “Failed password” lines. It is also the address that succeeds immediately afterwards.</li>
+        <li><strong>Persistence:</strong> the <code>useradd</code> line creating a new account with <code>shell=/bin/bash</code> — not the outbound transfer, which is exfiltration.</li>
+      </ol>
+      <div class="do click"><span class="tag">CLICK</span> the matching IP button under “1. source of the intrusion”.</div>
+      <div class="do click"><span class="tag">CLICK</span> the <code>useradd</code> option under “2. event that established persistence”.</div>
+      <div class="do click"><span class="tag">CLICK</span> <strong>submit findings</strong>.</div>
+      <p>Correct findings tick both lab objectives at once: the case is solved and the timeline is marked reconstructed. The explanation and triage list appear.</p>
+      <div class="do note"><span class="tag">WHY</span> <span class="hint">The noisy brute force is the distraction. The pivot is the successful login inside that noise; the footprint is the account created right after it.</span></div>
+    </div>
+  </div>
+
+  <div class="step">
+    <div class="badge">4</div>
+    <div class="step-body">
+      <h3>Report the log source</h3>
+      <div class="do click"><span class="tag">CLICK</span> <strong>Missions → Digital Forensics</strong>.</div>
+      <div class="do"><span class="tag">TYPE</span> <code>10.0.4.99</code> and press <strong>Enter</strong>.</div>
+      <p>This is the address from <code>logs --auth</code>, which is fixed by the story. The generated case in the lab is separate and uses its own source address.</p>
+    </div>
+  </div>
+
+  <div class="callout blue">
+    <span class="label">Common mistake</span>
+    <p>Submitting the exfiltration event as “persistence”. Persistence is the mechanism that survives a reboot — here, a new account with a shell. Exfiltration is what the attacker did next.</p>
+  </div>
+</div>
+
+<!-- ================= 08 M5 ================= -->
+<div class="section-block newpage">
+  <h1 class="section"><span class="num">08</span>Mission 5 — The Final Protocol</h1>
+
+  <div class="mission-head">
+    <div><strong>GHOST PROTOCOL</strong> · Expert · 6 objectives · 470 XP + 500 bonus</div>
+    <span class="chip">Answer: core-01</span>
+  </div>
+
+  <p class="lead">Goal: with all four protocols closed, reach the mirror core, recover the Vigenère passphrase, decrypt the final vault, and name the core host.</p>
+
+  <div class="step">
+    <div class="badge">1</div>
+    <div class="step-body">
+      <h3>Confirm the gate is open</h3>
+      <p>The first objective is “Complete all four prior protocols”. If Missions 1–4 show complete in the chain, this ticks automatically. If it does not, one of the earlier reports was never filed.</p>
+      <div class="do note"><span class="tag">WHY</span> <span class="hint">The mirror core subnet is hidden until the forensics mission closes. The scan will refuse an unmapped subnet.</span></div>
+    </div>
+  </div>
+
+  <div class="step">
+    <div class="badge">2</div>
+    <div class="step-body">
+      <h3>Scan the mirror core</h3>
+      <div class="do click"><span class="tag">CLICK</span> <strong>Terminal</strong>.</div>
+      <div class="do"><span class="tag">TYPE</span> <code>scan 10.0.0.0/24</code></div>
+      <p>Three core hosts appear: a gateway, a replica database and <code>core-01</code>, the mirror core holding the final vault.</p>
+    </div>
+  </div>
+
+  <div class="step">
+    <div class="badge">3</div>
+    <div class="step-body">
+      <h3>Inspect the core</h3>
+      <div class="do"><span class="tag">TYPE</span> <code>inspect core-01</code></div>
+      <p>Note the hostname and its <code>phantom-core</code> service. The hostname is the report answer.</p>
+    </div>
+  </div>
+
+  <div class="step">
+    <div class="badge">4</div>
+    <div class="step-body">
+      <h3>Break the Vigenère passphrase</h3>
+      <div class="do click"><span class="tag">CLICK</span> <strong>Cipher Lab → missions</strong> and open <em>Phantom protocol key</em>.</div>
+      <p>The card gives you the payload <code>VOOFMUT-DJHZVOQGE</code> and states the key is <code>ghost</code>. Vigenère subtracts the repeating key letters; the plaintext is:</p>
+      <div class="do"><span class="tag">TYPE</span> <code>PHANTOM-PROTOCOL</code> and press <strong>Enter</strong>.</div>
+      <p>If you prefer the workbench: method <em>Vigenère</em>, mode <em>decode</em>, key <code>ghost</code>, paste the payload. The output is identical.</p>
+      <div class="do note"><span class="tag">WHY</span> <span class="hint">Vigenère defeats single-letter frequency analysis because each letter is shifted by a different amount. The repeating keyword is its weakness.</span></div>
+    </div>
+  </div>
+
+  <div class="step">
+    <div class="badge">5</div>
+    <div class="step-body">
+      <h3>Decrypt the final vault</h3>
+      <div class="do click"><span class="tag">CLICK</span> <strong>Terminal</strong>.</div>
+      <div class="do"><span class="tag">TYPE</span> <code>decrypt /ghost/final.vault PHANTOM-PROTOCOL</code></div>
+      <p>The final vault opens and the campaign’s closing text is printed. This completes the vault objective.</p>
+    </div>
+  </div>
+
+  <div class="step">
+    <div class="badge">6</div>
+    <div class="step-body">
+      <h3>Close the case</h3>
+      <div class="do click"><span class="tag">CLICK</span> <strong>Missions → The Final Protocol</strong>.</div>
+      <div class="do"><span class="tag">TYPE</span> <code>core-01</code> and press <strong>Enter</strong>.</div>
+      <p>All five protocols are complete. You should be finishing around 3,000–3,500 XP with most achievements unlocked.</p>
+    </div>
+  </div>
+
+  <div class="callout green">
+    <span class="label">Campaign complete</span>
+    <p>Nothing is missable after this point except the two secret achievements and the top rank. The next chapter covers both.</p>
+  </div>
+</div>
+
+<!-- ================= 09 ANSWERS ================= -->
+<div class="section-block newpage">
+  <h1 class="section"><span class="num">09</span>All answers at a glance</h1>
+
+  <p class="lead">Use this page only when you want to check your reasoning. Each answer is derived from evidence you are shown in the mission.</p>
+
+  <table>
+    <thead><tr><th style="width:9%">#</th><th style="width:24%">Mission</th><th style="width:42%">Report question</th><th>Answer</th></tr></thead>
+    <tbody>
+      <tr><td>1</td><td>Cold Boot</td><td>Service port exposed on db-01</td><td class="mono">5432</td></tr>
+      <tr><td>2</td><td>Sealed Room</td><td>External IP the ghost relay beacons to</td><td class="mono">172.31.9.13</td></tr>
+      <tr><td>3</td><td>Dead Air</td><td>TCP port used by the ghost beacon</td><td class="mono">8443</td></tr>
+      <tr><td>4</td><td>Cold Trail</td><td>Source of the repeated failed root logins</td><td class="mono">10.0.4.99</td></tr>
+      <tr><td>5</td><td>Ghost Protocol</td><td>Hostname of the mirror core</td><td class="mono">core-01</td></tr>
+    </tbody>
+  </table>
+
+  <h2>Credentials and keys</h2>
+  <table>
+    <thead><tr><th style="width:30%">Secret</th><th style="width:26%">Value</th><th>Where it comes from</th></tr></thead>
+    <tbody>
+      <tr><td>db-01 recovery phrase</td><td class="mono">NEBULA-7</td><td>Caesar shift 4 of <code>RIFYPE-7</code></td></tr>
+      <tr><td>Archive key</td><td class="mono">vault-key-7781</td><td>base64 of <code>dmF1bHQta2V5LTc3ODE=</code></td></tr>
+      <tr><td>Final passphrase</td><td class="mono">PHANTOM-PROTOCOL</td><td>Vigenère decode of <code>VOOFMUT-DJHZVOQGE</code> with key <code>ghost</code></td></tr>
+    </tbody>
+  </table>
+
+  <h2>Every command, in order</h2>
+  <pre><code># Mission 1 — Cold Boot
+scan 10.0.4.0/24
+inspect db-01
+cat /home/ghost/notes.txt          # optional context
+cat /etc/recovery.notice           # optional context
+# Cipher Lab → missions → Recovery phrase → NEBULA-7
+connect db-01 --password NEBULA-7
+# report: 5432
+
+# Mission 2 — Sealed Room
+ls /var/vault
+cat /var/vault/README.md
+analyze /var/vault/archive.enc
+cat /var/vault/key.b64             # base64 → vault-key-7781
+decrypt /var/vault/archive.enc vault-key-7781
+# report: 172.31.9.13
+
+# Mission 3 — Dead Air
+scan 10.0.9.0/24
+logs --net
+analyze beacon
+trace 172.31.9.13
+inspect ghost-relay
+# report: 8443
+
+# Mission 4 — Cold Trail
+logs --auth
+# Forensics Lab → source IP + useradd event → submit findings
+# report: 10.0.4.99
+
+# Mission 5 — Ghost Protocol
+scan 10.0.0.0/24
+inspect core-01
+# Cipher Lab → missions → Phantom protocol key → PHANTOM-PROTOCOL
+decrypt /ghost/final.vault PHANTOM-PROTOCOL
+# report: core-01</code></pre>
+</div>
+
+<!-- ================= 10 100% ================= -->
+<div class="section-block newpage">
+  <h1 class="section"><span class="num">10</span>100% completion checklist</h1>
+
+  <h2>The twelve achievements</h2>
+  <table>
+    <thead><tr><th style="width:30%">Achievement</th><th style="width:12%">XP</th><th>How to unlock</th></tr></thead>
+    <tbody>
+      <tr><td>First Contact</td><td>25</td><td>Run any command in the terminal.</td></tr>
+      <tr><td>Cartographer</td><td>40</td><td>Scan any subnet.</td></tr>
+      <tr><td>Cipher Initiate</td><td>50</td><td>Solve any mission puzzle.</td></tr>
+      <tr><td>Decoder Ring</td><td>120</td><td>Solve five puzzles (mission or practice).</td></tr>
+      <tr><td>Archivist</td><td>80</td><td>Decrypt the sealed archive in Mission 2.</td></tr>
+      <tr><td>Ghost in the Wire</td><td>90</td><td>Trace <code>172.31.9.13</code> in Mission 3.</td></tr>
+      <tr><td>Forensic Eye</td><td>120</td><td>Solve the generated incident in Mission 4.</td></tr>
+      <tr><td>Protocol Zero</td><td>60</td><td>Complete your first mission.</td></tr>
+      <tr><td>Five Protocols</td><td>300</td><td>Complete all five missions.</td></tr>
+      <tr><td>Night Owl</td><td>100</td><td>Run fifty commands.</td></tr>
+      <tr><td>Some Things Are Meant To Be Found <span class="small">(secret)</span></td><td>75</td><td>Reveal hidden files with <code>ls -a</code> in <code>/home/ghost</code>, then read <code>.ghost.key</code>.</td></tr>
+      <tr><td>Ghost Protocol <span class="small">(secret)</span></td><td>250</td><td>Reach 6,000 XP — the highest rank.</td></tr>
+    </tbody>
+  </table>
+
+  <figure>
+    <img src="screenshots/guide/13-achievements.png" alt="Achievements and rankings" />
+    <figcaption><b>Figure 13.</b> The Rankings page: career ladder, unlocked badges, lifetime statistics and the fictional leaderboard. Badges appear the moment their condition is met.</figcaption>
+  </figure>
+
+  <h2>Reaching the top rank</h2>
+  <p>The campaign alone lands around 3,000–3,500 XP. To reach <strong>Ghost Protocol</strong> at 6,000 XP, add:</p>
+  <ul>
+    <li>the remaining mission puzzles (<code>m2-key</code>, <code>m5-passphrase</code>) if you solved them elsewhere;</li>
+    <li>practice challenges in the Cipher Lab — 30 XP each, first solve only;</li>
+    <li>the secret hidden-file achievement;</li>
+    <li>the <em>Decoder Ring</em> achievement by solving five puzzles total.</li>
+  </ul>
+  <p>Practice is repeatable but only pays once per generated challenge, so use “new challenge” after each solve.</p>
+
+  <h2>Secrets worth trying</h2>
+  <div class="do"><span class="tag">TYPE</span> <code>ls -a /home/ghost</code> <span class="hint">— reveals dotfiles, including <code>.ghost.key</code></span></div>
+  <div class="do"><span class="tag">TYPE</span> <code>cat /home/ghost/.ghost.key</code></div>
+  <div class="do"><span class="tag">TYPE</span> <code>help</code> <span class="hint">— read the full registry; a few commands are not advertised in the tutorial copy</span></div>
+  <div class="do"><span class="tag">TYPE</span> <code>neofetch</code> <span class="hint">— operator banner with your rank and stats</span></div>
+  <div class="do"><span class="tag">TYPE</span> <code>theme amber</code> <span class="hint">— switches the accent theme from the terminal</span></div>
+</div>
+
+<!-- ================= 11 TROUBLESHOOTING ================= -->
+<div class="section-block">
+  <h1 class="section"><span class="num">11</span>Troubleshooting</h1>
+
+  <table>
+    <thead><tr><th style="width:32%">Symptom</th><th>Cause and fix</th></tr></thead>
+    <tbody>
+      <tr><td>“command not found”</td><td>The interpreter is allowlisted. Run <code>help</code> for the exact spelling, or use Tab completion. There is no shell, so pipes and redirection are refused by design.</td></tr>
+      <tr><td>“no route to host” on <code>inspect</code></td><td>The host is not discovered yet. Scan its subnet first. Each subnet must be scanned in the mission that introduces it.</td></tr>
+      <tr><td><code>scan</code> rejects a subnet</td><td>Only the four modelled CIDRs exist: <code>10.0.4.0/24</code>, <code>10.0.9.0/24</code>, <code>10.0.0.0/24</code> and <code>172.31.9.0/24</code> (observe-only). Typing a real public range will always fail.</td></tr>
+      <tr><td><code>connect</code> fails</td><td>Wrong phrase, or the phrase has not been recovered yet. Passwords are case-sensitive: <code>NEBULA-7</code>, not <code>nebula-7</code>.</td></tr>
+      <tr><td>Decrypt fails</td><td>The key is exact. Watch for a trailing space from copy-paste; the archive key is <code>vault-key-7781</code>.</td></tr>
+      <tr><td>Report field is greyed out</td><td>An objective is incomplete. The Missions checklist shows every objective and its command; the report unlocks only when all non-report objectives are done.</td></tr>
+      <tr><td>Report is rejected</td><td>The answer does not match the evidence. Re-read the relevant output — port, IP or hostname — rather than guessing.</td></tr>
+      <tr><td>XP did not increase</td><td>Each objective, puzzle and achievement pays once. Repeating a command is safe but earns nothing further.</td></tr>
+      <tr><td>Terminal text is missing after switching tabs</td><td>The browser pauses rendering for hidden tabs. Output appears when the tab becomes visible again; nothing is lost.</td></tr>
+      <tr><td>Layout is stacked instead of windows</td><td>Below 1024 px the workstation switches to a mobile layout. Use a wider window for the drag-and-resize desktop.</td></tr>
+      <tr><td>Forensics case looks different from this guide</td><td>Correct — it is generated from your save’s seed. Read your own log stream; the reasoning is identical.</td></tr>
+      <tr><td>Want to start over</td><td><strong>Settings → Reset progress</strong>, or run <code>localStorage.removeItem('hacker.exe.save.v1')</code> in the browser console and reload.</td></tr>
+    </tbody>
+  </table>
+
+  <h2>If the app will not start</h2>
+  <pre><code>node -v            # must be 20 or newer
+npm install        # restore dependencies
+npm run dev        # http://127.0.0.1:5173
+npm run build      # if the dev server is fine but you want the production bundle</code></pre>
+  <p>If port 5173 is busy, Vite picks the next free port; read the URL it prints. You can also run <code>npm run dev -- --port 5174</code>.</p>
+
+  <div class="callout green">
+    <span class="label">One last habit</span>
+    <p>If you get stuck, read the last three command outputs again before asking for a hint. The simulation is internally consistent, and the answer is always already on screen.</p>
+  </div>
+
+  <p class="small" style="margin-top:8mm; border-top:1px solid #d8e2ec; padding-top:3mm;">
+    Hacker.exe — Walkthrough &amp; Solution Guide · v1.0 · December 2026.<br>
+    All hosts, addresses, credentials and incidents are fictional. No real system is contacted by this application.
+  </p>
+</div>
+
+</body>
+</html>

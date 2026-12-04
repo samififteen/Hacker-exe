@@ -1,0 +1,1583 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<title>Hacker.exe — Complete Technical Documentation</title>
+<style>
+  @page { size: A4; margin: 17mm 15mm 19mm 15mm; }
+  @page :first { margin: 0; }
+
+  :root {
+    --ink: #16202b;
+    --muted: #5b6b7c;
+    --line: #d8e2ec;
+    --accent: #0b7a4b;
+    --accent2: #0e7490;
+    --dark: #070d14;
+    --neon: #39ff14;
+  }
+
+  * { box-sizing: border-box; }
+
+  html, body { margin: 0; padding: 0; }
+
+  body {
+    font-family: "Segoe UI", "Inter", "Helvetica Neue", Arial, sans-serif;
+    color: var(--ink);
+    font-size: 10.4pt;
+    line-height: 1.6;
+    -webkit-print-color-adjust: exact;
+    print-color-adjust: exact;
+  }
+
+  p { margin: 0 0 8pt; }
+  ul, ol { margin: 0 0 9pt; padding-left: 18pt; }
+  li { margin-bottom: 3pt; }
+  strong { color: #0b1620; }
+  em { color: #24384c; }
+  a { color: var(--accent2); text-decoration: none; }
+
+  /* ---------- COVER ---------- */
+  .cover {
+    width: 210mm;
+    height: 296mm;
+    background:
+      radial-gradient(circle at 74% 18%, rgba(57,255,20,0.16), transparent 42%),
+      radial-gradient(circle at 12% 86%, rgba(34,211,238,0.13), transparent 48%),
+      #05090e;
+    color: #e6fff0;
+    padding: 26mm 22mm;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    page-break-after: always;
+    overflow: hidden;
+    position: relative;
+  }
+  .cover::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background-image:
+      repeating-linear-gradient(0deg, rgba(57,255,20,0.045) 0 1px, transparent 1px 4px);
+    pointer-events: none;
+  }
+  .cover-top { display: flex; justify-content: space-between; align-items: flex-start; font-size: 8.5pt; letter-spacing: 0.22em; text-transform: uppercase; color: #6ee7a8; }
+  .cover-badge { border: 1px solid rgba(57,255,20,0.45); padding: 4pt 8pt; border-radius: 2pt; }
+  .cover h1 {
+    font-size: 41pt;
+    line-height: 1.02;
+    margin: 0 0 6mm;
+    letter-spacing: -1.2pt;
+    font-weight: 800;
+    color: #f2fff6;
+  }
+  .cover h1 span { color: var(--neon); }
+  .cover .kicker { font-family: "Consolas", monospace; font-size: 10pt; color: #38d9a9; letter-spacing: 0.18em; text-transform: uppercase; margin-bottom: 7mm; }
+  .cover .sub { font-size: 14pt; color: #b6c9c0; max-width: 145mm; line-height: 1.45; }
+  .cover .rule { width: 46mm; height: 2pt; background: var(--neon); margin: 9mm 0; }
+  .cover .meta { display: grid; grid-template-columns: 1fr 1fr; gap: 5mm 8mm; font-size: 9pt; color: #9fb6ab; }
+  .cover .meta b { display: block; color: #e6fff0; font-size: 10pt; font-weight: 600; letter-spacing: 0.02em; }
+  .cover-foot { font-family: "Consolas", monospace; font-size: 8pt; color: #5f7a6d; border-top: 1px solid rgba(57,255,20,0.18); padding-top: 4mm; }
+
+  /* ---------- HEADINGS ---------- */
+  h1.section {
+    font-size: 19pt;
+    line-height: 1.15;
+    margin: 11mm 0 5mm;
+    padding: 0 0 3mm 0;
+    border-bottom: 2px solid var(--line);
+    color: #0b1620;
+    letter-spacing: -0.3pt;
+    page-break-after: avoid;
+  }
+  h1.section .num {
+    display: inline-block;
+    font-family: "Consolas", monospace;
+    font-size: 10pt;
+    color: #fff;
+    background: var(--accent);
+    padding: 2pt 6pt;
+    border-radius: 2pt;
+    vertical-align: 4pt;
+    margin-right: 8pt;
+    letter-spacing: 0.05em;
+  }
+  h2 {
+    font-size: 12.6pt;
+    margin: 7mm 0 2.5mm;
+    color: #0b3d2a;
+    page-break-after: avoid;
+  }
+  h2::before { content: "▸ "; color: var(--accent); }
+  h3 {
+    font-size: 10.6pt;
+    margin: 4.5mm 0 1.5mm;
+    color: #14304a;
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+    page-break-after: avoid;
+  }
+  .lead { font-size: 11.2pt; color: #2c3e50; }
+
+  .section-block { page-break-before: auto; }
+  .section-block.newpage { page-break-before: always; }
+  .section-block.newpage h1.section { margin-top: 0; }
+  .avoid { page-break-inside: avoid; }
+
+  /* ---------- TABLES ---------- */
+  table { width: 100%; border-collapse: collapse; margin: 2mm 0 5mm; font-size: 8.8pt; page-break-inside: auto; }
+  thead { display: table-header-group; }
+  tr { page-break-inside: avoid; }
+  th {
+    background: #0e1c28;
+    color: #d7f5e4;
+    text-align: left;
+    padding: 5pt 6pt;
+    font-weight: 600;
+    font-size: 8.3pt;
+    letter-spacing: 0.03em;
+    border: 1px solid #0e1c28;
+  }
+  td { padding: 4.6pt 6pt; border: 1px solid var(--line); vertical-align: top; }
+  tbody tr:nth-child(even) td { background: #f5f9fb; }
+  td.mono, th.mono { font-family: "Consolas", monospace; font-size: 8.2pt; }
+  .tag { display: inline-block; font-family: "Consolas", monospace; font-size: 7.6pt; background: #e6f7ee; color: #0b6b42; border: 1px solid #bfe9d2; padding: 0.5pt 4pt; border-radius: 2pt; }
+  .tag.blue { background: #e6f4fb; color: #0b5d78; border-color: #bfe0ee; }
+  .tag.amber { background: #fdf3e2; color: #8a5a08; border-color: #f0dcb6; }
+
+  /* ---------- CODE ---------- */
+  pre {
+    background: #08111a;
+    color: #a7f3d0;
+    font-family: "Consolas", "Cascadia Code", monospace;
+    font-size: 8.1pt;
+    line-height: 1.5;
+    padding: 4mm 5mm;
+    border-radius: 3pt;
+    margin: 2mm 0 5mm;
+    white-space: pre-wrap;
+    border-left: 3pt solid var(--neon);
+    page-break-inside: avoid;
+  }
+  code {
+    font-family: "Consolas", monospace;
+    font-size: 8.6pt;
+    background: #eef4f8;
+    color: #0b4a33;
+    padding: 0.5pt 3pt;
+    border-radius: 2pt;
+  }
+  pre code { background: none; color: inherit; padding: 0; font-size: inherit; }
+
+  /* ---------- CALLOUTS ---------- */
+  .callout {
+    border-left: 3pt solid var(--accent);
+    background: #f2fbf6;
+    padding: 3.5mm 4.5mm;
+    margin: 3mm 0 5mm;
+    border-radius: 0 3pt 3pt 0;
+    page-break-inside: avoid;
+  }
+  .callout .label {
+    font-family: "Consolas", monospace;
+    font-size: 7.6pt;
+    text-transform: uppercase;
+    letter-spacing: 0.14em;
+    color: var(--accent);
+    display: block;
+    margin-bottom: 1.5mm;
+  }
+  .callout.warn { border-left-color: #b45309; background: #fdf7ec; }
+  .callout.warn .label { color: #b45309; }
+  .callout.blue { border-left-color: var(--accent2); background: #eef8fc; }
+  .callout.blue .label { color: var(--accent2); }
+  .callout p:last-child { margin-bottom: 0; }
+
+  /* ---------- LISTS / CARDS ---------- */
+  .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 4mm; margin: 2mm 0 5mm; }
+  .grid-3 { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 3.5mm; margin: 2mm 0 5mm; }
+  .card {
+    border: 1px solid var(--line);
+    border-top: 2.5pt solid var(--accent);
+    border-radius: 2pt;
+    padding: 3mm 4mm;
+    background: #fcfefe;
+    page-break-inside: avoid;
+  }
+  .card h3 { margin-top: 0; }
+  .card p { margin-bottom: 0; font-size: 9pt; color: var(--muted); }
+  .card .stat { font-family: "Consolas", monospace; font-size: 16pt; color: var(--accent); line-height: 1; }
+
+  /* ---------- FIGURES ---------- */
+  figure { margin: 3mm 0 6mm; page-break-inside: avoid; text-align: center; }
+  figure img { max-width: 100%; border: 1px solid #cfdae6; border-radius: 2pt; }
+  figcaption { font-size: 8.2pt; color: var(--muted); margin-top: 2mm; text-align: left; }
+  figcaption b { color: #22364a; }
+  .diagram { width: 100%; background: #f8fbfd; border: 1px solid var(--line); border-radius: 2pt; padding: 3mm; }
+
+  /* ---------- TOC ---------- */
+  .toc { margin-top: 4mm; }
+  .toc-line { display: flex; align-items: baseline; gap: 3mm; padding: 2.1mm 0; border-bottom: 1px dotted #dbe5ee; font-size: 10pt; }
+  .toc-line .n { font-family: "Consolas", monospace; color: var(--accent); width: 9mm; }
+  .toc-line .t { flex: 1; }
+  .toc-line .d { color: var(--muted); font-size: 8.4pt; }
+  .toc-sub { padding-left: 12mm; font-size: 8.8pt; color: var(--muted); border-bottom: none; padding-top: 0.6mm; padding-bottom: 0.6mm; }
+
+  .small { font-size: 8.6pt; color: var(--muted); }
+  .nowrap { white-space: nowrap; }
+  .kpi-row { display: flex; gap: 4mm; margin: 3mm 0 6mm; }
+  .kpi { flex: 1; border: 1px solid var(--line); border-radius: 2pt; padding: 3mm; text-align: center; background: #fbfdfe; }
+  .kpi .v { font-family: "Consolas", monospace; font-size: 17pt; color: var(--accent); display: block; line-height: 1.1; }
+  .kpi .l { font-size: 7.8pt; text-transform: uppercase; letter-spacing: 0.1em; color: var(--muted); }
+</style>
+</head>
+<body>
+
+<!-- ============================ COVER ============================ -->
+<div class="cover">
+  <div class="cover-top">
+    <div>Technical Documentation &amp; Project Report</div>
+    <div class="cover-badge">v1.0 · Dec 2026</div>
+  </div>
+
+  <div>
+    <div class="kicker">// self-contained cyber range simulation</div>
+    <h1>Hacker<span>.exe</span></h1>
+    <div class="rule"></div>
+    <div class="sub">A browser-based hacking simulation with a real command interpreter, a fact-driven progression engine, five chained missions and an optional FastAPI persistence layer.</div>
+  </div>
+
+  <div>
+    <div class="meta">
+      <div><b>Document type</b>Complete design, methodology and engineering report</div>
+      <div><b>Audience</b>Developers, reviewers, educators, recruiters</div>
+      <div><b>Frontend</b>React 18 · TypeScript 5.6 · Vite 5 · Tailwind 3</div>
+      <div><b>Backend</b>FastAPI · SQLAlchemy 2 · PostgreSQL / SQLite · JWT</div>
+      <div><b>Verification</b>53 unit tests · 10 API tests · 4 end-to-end tests</div>
+      <div><b>Safety posture</b>Zero real network, filesystem, process or credential access</div>
+    </div>
+    <div class="cover-foot" style="margin-top:8mm">HACKER.EXE // FICTION ONLY — every host, IP, credential and log line in this project is simulated.</div>
+  </div>
+</div>
+
+<!-- ============================ TOC ============================ -->
+<div class="section-block">
+  <h1 class="section"><span class="num">00</span>Contents</h1>
+  <p class="lead">This document explains not only what was built, but why each decision was made: the product reasoning, the simulation model, the technology trade-offs, the security boundaries and the verification evidence.</p>
+
+  <div class="toc">
+    <div class="toc-line"><span class="n">01</span><span class="t">Executive summary</span><span class="d">What the product is and what it proves</span></div>
+    <div class="toc-line"><span class="n">02</span><span class="t">Problem statement, goals and success criteria</span><span class="d">Design brief and constraints</span></div>
+    <div class="toc-line"><span class="n">03</span><span class="t">System architecture</span><span class="d">Layers, boundaries and data flow</span></div>
+    <div class="toc-line"><span class="n">04</span><span class="t">The core idea: fact-driven state resolution</span><span class="d">Why progress cannot be faked</span></div>
+    <div class="toc-line"><span class="n">05</span><span class="t">Technology selection and rationale</span><span class="d">Every library, and the alternatives rejected</span></div>
+    <div class="toc-line"><span class="n">06</span><span class="t">Simulation subsystems</span><span class="d">Terminal, filesystem, network, crypto, forensics</span></div>
+    <div class="toc-line"><span class="n">07</span><span class="t">Mission and progression design</span><span class="d">Five acts, XP economy, ranks, achievements</span></div>
+    <div class="toc-line"><span class="n">08</span><span class="t">Security model and ethical boundaries</span><span class="d">Threat model and enforced limits</span></div>
+    <div class="toc-line"><span class="n">09</span><span class="t">Frontend architecture</span><span class="d">Routing, state, window manager, rendering</span></div>
+    <div class="toc-line"><span class="n">10</span><span class="t">Backend architecture and data model</span><span class="d">API, 12 tables, authentication, isolation</span></div>
+    <div class="toc-line"><span class="n">11</span><span class="t">Persistence, versioning and save portability</span><span class="d">localStorage schema and merge strategy</span></div>
+    <div class="toc-line"><span class="n">12</span><span class="t">Testing and verification methodology</span><span class="d">Unit, API, end-to-end, and what each proves</span></div>
+    <div class="toc-line"><span class="n">13</span><span class="t">Build, deployment and operations</span><span class="d">Docker, CI, Vercel, Render, configuration</span></div>
+    <div class="toc-line"><span class="n">14</span><span class="t">Performance and accessibility</span><span class="d">Bundle strategy, rendering, input support</span></div>
+    <div class="toc-line"><span class="n">15</span><span class="t">Limitations and future work</span><span class="d">Honest boundaries of the current build</span></div>
+    <div class="toc-line"><span class="n">16</span><span class="t">Conclusion</span><span class="d">What the project demonstrates</span></div>
+    <div class="toc-line"><span class="n">A</span><span class="t">Appendix A — Terminal command reference</span></div>
+    <div class="toc-line"><span class="n">B</span><span class="t">Appendix B — Mission walkthrough</span></div>
+    <div class="toc-line"><span class="n">C</span><span class="t">Appendix C — Project structure</span></div>
+    <div class="toc-line"><span class="n">D</span><span class="t">Appendix D — Reproduction commands</span></div>
+  </div>
+
+  <h3>Document control</h3>
+  <table>
+    <thead><tr><th style="width:26%">Item</th><th>Detail</th></tr></thead>
+    <tr><td>Project</td><td>Hacker.exe — browser hacking simulation</td></tr>
+    <tr><td>Repository layout</td><td>Single repository: Vite web client, FastAPI service, shared documentation</td></tr>
+    <tr><td>Version</td><td>1.0.0</td></tr>
+    <tr><td>Document date</td><td>December 2026</td></tr>
+    <tr><td>Verification baseline</td><td><code>tsc --noEmit</code> clean · 53/53 Vitest · 10/10 Pytest · 4/4 Playwright · production build succeeds</td></tr>
+    <tr><td>Safety classification</td><td>Entertainment / education. No live target, no real tooling, no real data.</td></tr>
+  </table>
+</div>
+
+<!-- ============================ 01 EXEC SUMMARY ============================ -->
+<div class="section-block newpage">
+  <h1 class="section"><span class="num">01</span>Executive summary</h1>
+
+  <p class="lead">Hacker.exe is a playable cybersecurity simulation that runs entirely in the browser. The player is placed at a neon workstation, given a terminal, a fictional network and a chain of five investigations, and asked to think like an analyst: enumerate, inspect, decode, trace, reconstruct and report.</p>
+
+  <p>The distinguishing engineering decision is that the game is <strong>not</strong> a scripted animation. It is a small deterministic system with a real interpreter, a real modelled filesystem, real arithmetic for every cipher and codec, a seeded incident generator, and a progression engine that derives all rewards from evidence rather than from button presses. When a player scans a subnet, the scan resolves against an in-memory host model. When a player decodes a Caesar cipher, the arithmetic actually runs. When a player submits a mission report, the answer is checked against the mission definition, and the resulting fact unlocks the next objective.</p>
+
+  <div class="kpi-row">
+    <div class="kpi"><span class="v">5</span><span class="l">Chained missions</span></div>
+    <div class="kpi"><span class="v">14</span><span class="l">Fictional hosts</span></div>
+    <div class="kpi"><span class="v">27</span><span class="l">Terminal commands</span></div>
+    <div class="kpi"><span class="v">12</span><span class="l">Achievements</span></div>
+    <div class="kpi"><span class="v">67</span><span class="l">Automated tests</span></div>
+  </div>
+
+  <h2>What was delivered</h2>
+  <ul>
+    <li><strong>A working command interpreter.</strong> Twenty-seven commands across general, filesystem, simulation and system categories, with argument validation, tab completion, per-session history, colour output, aliases and explicit rejection of shell operators. xterm.js is used only as the display surface.</li>
+    <li><strong>A simulated environment.</strong> A path-normalised virtual filesystem, fourteen hosts across four subnets, service banners, credentials, log streams, hidden files and discovery-gated visibility.</li>
+    <li><strong>Five missions with evidence-backed objectives.</strong> Every objective requires a specific fact produced by a real interaction, and every mission closes with a written report whose answer is validated.</li>
+    <li><strong>Two laboratory tools.</strong> A cryptography workbench (Caesar, Vigenère, base64, binary, hex, hash identification, password strength, practice generator) and a forensics lab with deterministic seeded incidents, timeline reconstruction and grading.</li>
+    <li><strong>Progression and persistence.</strong> XP, levels, seven ranks, twelve achievements including two secret ones, a fictional leaderboard, statistics, five themes and a versioned local save.</li>
+    <li><strong>An optional server.</strong> A FastAPI service with JWT authentication, PBKDF2 password hashing, twelve relational tables, per-user isolation and an API that mirrors the same progression model.</li>
+    <li><strong>Delivery engineering.</strong> Multi-stage Docker images, nginx SPA serving with API proxying, Docker Compose with PostgreSQL, GitHub Actions CI, Vercel and Render deployment descriptors, and this document.</li>
+  </ul>
+
+  <h2>What the project demonstrates</h2>
+  <div class="grid-2">
+    <div class="card">
+      <h3>Product thinking</h3>
+      <p>A coherent loop: narrative → investigation → evidence → reward → next act. Difficulty rises by adding reasoning steps, not by adding grind.</p>
+    </div>
+    <div class="card">
+      <h3>Systems design</h3>
+      <p>A pure, framework-free simulation core with a single source of truth, enabling deterministic tests, save integrity and clean separation from the UI.</p>
+    </div>
+    <div class="card">
+      <h3>Security discipline</h3>
+      <p>An allowlisted interpreter, no OS or network calls, path clamping, metacharacter rejection, PBKDF2 + JWT on the server, and per-user query scoping.</p>
+    </div>
+    <div class="card">
+      <h3>Delivery quality</h3>
+      <p>Strict TypeScript, unit and end-to-end tests, containerisation, CI, deployment descriptors and documentation that matches the code.</p>
+    </div>
+  </div>
+
+  <div class="callout">
+    <span class="label">The one-sentence thesis</span>
+    <p>A hacking game is only convincing if its world is internally consistent; therefore the world is a data model, and the game is a set of pure functions over facts produced by interacting with that model.</p>
+  </div>
+</div>
+
+<!-- ============================ 02 PROBLEM ============================ -->
+<div class="section-block">
+  <h1 class="section"><span class="num">02</span>Problem statement, goals and success criteria</h1>
+
+  <h2>The problem</h2>
+  <p>Most "hacker" interfaces on the web are theatre. A black background, a green monospace font, and a script that prints random strings on a timer. They look convincing for ten seconds and collapse the moment a user types something unexpected, because there is no model behind the output — only a list of canned responses.</p>
+  <p>The brief for this project ruled that out explicitly: <em>do not create a static dashboard or fake terminal that merely prints random text; every major interaction must have working underlying logic.</em> That constraint is the whole design problem. It forces three questions:</p>
+  <ol>
+    <li><strong>What is the world?</strong> If the terminal must respond meaningfully, there must be a state that responses can be computed from.</li>
+    <li><strong>How does progress happen?</strong> If the player must earn progress, there must be a rule connecting actions to outcomes that cannot be short-circuited by the UI.</li>
+    <li><strong>How do we stay safe?</strong> If the interface imitates offensive security, the implementation must make real offensive behaviour impossible by construction, not merely by intention.</li>
+  </ol>
+
+  <h2>Product goals</h2>
+  <table>
+    <thead><tr><th style="width:24%">Goal</th><th>Interpretation</th><th style="width:26%">How it is satisfied</th></tr></thead>
+    <tr><td>Credible simulation</td><td>Commands resolve against modelled state, not scripted text.</td><td>Dedicated simulation core: filesystem, network, crypto, forensics, interpreter.</td></tr>
+    <tr><td>Real progression</td><td>Rewards follow evidence, and the same evidence survives reload.</td><td>Serialisable facts + pure resolution engine.</td></tr>
+    <tr><td>Narrative pull</td><td>Each mission motivates the next tool the player must learn.</td><td>Five acts: recon → encoding → signal → forensics → synthesis.</td></tr>
+    <tr><td>Safety by construction</td><td>No host command, socket, DNS lookup or real credential path exists.</td><td>Allowlist, model-only subnets, in-memory filesystem, no network APIs in the core.</td></tr>
+    <tr><td>Testability</td><td>The interesting logic can be tested without a browser.</td><td>Framework-free modules with deterministic inputs and seeded randomness.</td></tr>
+    <tr><td>Deployability</td><td>Runs as static hosting or as a full stack with a database.</td><td>Hash routing, local-first save, optional API, Docker and CI.</td></tr>
+    <tr><td>Presentation</td><td>Feels like an operating environment, not a form.</td><td>Window manager, CRT treatment, themes, Three.js hero, React Flow topology.</td></tr>
+  </table>
+
+  <h2>Success criteria</h2>
+  <ul>
+    <li>The player can complete all five missions with only the terminal, the labs and the mission brief — no hidden knowledge outside the simulation.</li>
+    <li>Every command produces a deterministic response derived from state; unknown input is rejected clearly rather than improvised.</li>
+    <li>Reloading the page restores exact progress, including partially completed objectives.</li>
+    <li>XP cannot be granted twice for the same objective, achievement or puzzle.</li>
+    <li>Automated tests cover the interpreter, filesystem boundaries, cipher correctness, progression idempotency, forensics determinism, network discovery, API authentication and the full happy path in a real browser.</li>
+    <li>The application builds to static assets and can be served without a backend.</li>
+  </ul>
+
+  <h2>Explicit non-goals</h2>
+  <p>To keep scope honest, the following were deliberately excluded: real vulnerability exploitation, real packet capture, arbitrary code execution, multiplayer, user-generated content, and any connection to a public address. The project is an educational simulation of <em>reasoning</em>, not a training range for live systems.</p>
+</div>
+
+<!-- ============================ 03 ARCHITECTURE ============================ -->
+<div class="section-block">
+  <h1 class="section"><span class="num">03</span>System architecture</h1>
+
+  <p class="lead">The application is a layered system with a hard boundary between a pure simulation core and everything that renders it. That boundary is the most important structural decision in the codebase.</p>
+
+  <figure>
+    <svg class="diagram" viewBox="0 0 760 430" xmlns="http://www.w3.org/2000/svg" font-family="Segoe UI, Arial" font-size="11">
+      <defs>
+        <marker id="arw" markerWidth="9" markerHeight="9" refX="7" refY="3" orient="auto">
+          <path d="M0,0 L0,6 L7,3 z" fill="#0e7490"/>
+        </marker>
+      </defs>
+
+      <!-- presentation -->
+      <rect x="20" y="16" width="720" height="92" rx="4" fill="#eef8fc" stroke="#bfe0ee"/>
+      <text x="34" y="36" fill="#0b5d78" font-weight="700" font-size="10" letter-spacing="1.4">PRESENTATION LAYER — React 18</text>
+      <rect x="34" y="46" width="126" height="46" rx="3" fill="#fff" stroke="#9fc9db"/>
+      <text x="97" y="66" text-anchor="middle" fill="#16202b">Landing / Dashboard</text>
+      <text x="97" y="80" text-anchor="middle" fill="#5b6b7c" font-size="9">Three.js hero</text>
+      <rect x="172" y="46" width="126" height="46" rx="3" fill="#fff" stroke="#9fc9db"/>
+      <text x="235" y="66" text-anchor="middle" fill="#16202b">Workspace</text>
+      <text x="235" y="80" text-anchor="middle" fill="#5b6b7c" font-size="9">window manager</text>
+      <rect x="310" y="46" width="126" height="46" rx="3" fill="#fff" stroke="#9fc9db"/>
+      <text x="373" y="66" text-anchor="middle" fill="#16202b">Missions</text>
+      <text x="373" y="80" text-anchor="middle" fill="#5b6b7c" font-size="9">briefs + reports</text>
+      <rect x="448" y="46" width="126" height="46" rx="3" fill="#fff" stroke="#9fc9db"/>
+      <text x="511" y="66" text-anchor="middle" fill="#16202b">Network</text>
+      <text x="511" y="80" text-anchor="middle" fill="#5b6b7c" font-size="9">React Flow</text>
+      <rect x="586" y="46" width="138" height="46" rx="3" fill="#fff" stroke="#9fc9db"/>
+      <text x="655" y="66" text-anchor="middle" fill="#16202b">Crypto / Forensics</text>
+      <text x="655" y="80" text-anchor="middle" fill="#5b6b7c" font-size="9">labs + settings</text>
+
+      <!-- context -->
+      <rect x="20" y="126" width="720" height="52" rx="4" fill="#f2fbf6" stroke="#bfe9d2"/>
+      <text x="34" y="146" fill="#0b6b42" font-weight="700" font-size="10" letter-spacing="1.4">STATE LAYER — React context + localStorage</text>
+      <text x="34" y="165" fill="#16202b" font-size="10">GameProvider: state, addFact, runCommand, solvePuzzle, updateSettings, resetProgress · key hacker.exe.save.v1</text>
+
+      <!-- core -->
+      <rect x="20" y="196" width="720" height="128" rx="4" fill="#08111a" stroke="#0b7a4b"/>
+      <text x="34" y="217" fill="#6ee7a8" font-weight="700" font-size="10" letter-spacing="1.4">PURE SIMULATION CORE — no DOM, no network, no host APIs</text>
+
+      <rect x="34" y="230" width="130" height="38" rx="3" fill="#0f2130" stroke="#2a8f6a"/>
+      <text x="99" y="253" text-anchor="middle" fill="#a7f3d0" font-size="10">engine.ts</text>
+      <rect x="176" y="230" width="130" height="38" rx="3" fill="#0f2130" stroke="#2a8f6a"/>
+      <text x="241" y="253" text-anchor="middle" fill="#a7f3d0" font-size="10">missions.ts</text>
+      <rect x="318" y="230" width="130" height="38" rx="3" fill="#0f2130" stroke="#2a8f6a"/>
+      <text x="383" y="253" text-anchor="middle" fill="#a7f3d0" font-size="10">terminal.ts</text>
+      <rect x="460" y="230" width="130" height="38" rx="3" fill="#0f2130" stroke="#2a8f6a"/>
+      <text x="525" y="253" text-anchor="middle" fill="#a7f3d0" font-size="10">network.ts</text>
+      <rect x="602" y="230" width="122" height="38" rx="3" fill="#0f2130" stroke="#2a8f6a"/>
+      <text x="663" y="253" text-anchor="middle" fill="#a7f3d0" font-size="10">fs.ts</text>
+
+      <rect x="34" y="276" width="130" height="38" rx="3" fill="#0f2130" stroke="#2a8f6a"/>
+      <text x="99" y="299" text-anchor="middle" fill="#a7f3d0" font-size="10">crypto.ts</text>
+      <rect x="176" y="276" width="130" height="38" rx="3" fill="#0f2130" stroke="#2a8f6a"/>
+      <text x="241" y="299" text-anchor="middle" fill="#a7f3d0" font-size="10">forensics.ts</text>
+      <rect x="318" y="276" width="130" height="38" rx="3" fill="#0f2130" stroke="#2a8f6a"/>
+      <text x="383" y="299" text-anchor="middle" fill="#a7f3d0" font-size="10">progression.ts</text>
+      <rect x="460" y="276" width="130" height="38" rx="3" fill="#0f2130" stroke="#2a8f6a"/>
+      <text x="525" y="299" text-anchor="middle" fill="#a7f3d0" font-size="10">achievements.ts</text>
+      <rect x="602" y="276" width="122" height="38" rx="3" fill="#0f2130" stroke="#2a8f6a"/>
+      <text x="663" y="299" text-anchor="middle" fill="#a7f3d0" font-size="10">leaderboard.ts</text>
+
+      <!-- optional backend -->
+      <rect x="20" y="344" width="720" height="70" rx="4" fill="#fdf7ec" stroke="#f0dcb6"/>
+      <text x="34" y="364" fill="#8a5a08" font-weight="700" font-size="10" letter-spacing="1.4">OPTIONAL PERSISTENCE LAYER — FastAPI</text>
+      <text x="34" y="383" fill="#16202b" font-size="10">JWT auth · PBKDF2-HMAC-SHA256 · SQLAlchemy 2 · SQLite (dev) or PostgreSQL (prod) · 12 tables</text>
+      <text x="34" y="400" fill="#8a5a08" font-size="9">The client is fully playable without this layer; it exists for accounts and server-side saves.</text>
+
+      <!-- arrows -->
+      <line x1="380" y1="108" x2="380" y2="124" stroke="#0e7490" stroke-width="1.4" marker-end="url(#arw)"/>
+      <line x1="380" y1="178" x2="380" y2="194" stroke="#0e7490" stroke-width="1.4" marker-end="url(#arw)"/>
+    </svg>
+    <figcaption><b>Figure 1.</b> Layer diagram. Dependencies point downward: pages depend on state, state depends on the pure core. The core depends on nothing in the app and never touches the browser or the network.</figcaption>
+  </figure>
+
+  <h2>Why the layering matters</h2>
+  <p>The core contains the interpreter, the world model and the rules. It exports plain functions over plain objects. This yields four concrete benefits:</p>
+  <ul>
+    <li><strong>Testability without a browser.</strong> All 53 unit tests run in milliseconds under Vitest in a Node environment, because no module needs a DOM, a canvas or a socket.</li>
+    <li><strong>Replaceable presentation.</strong> The same rules could drive a CLI, a native shell or a different UI without rewriting game logic.</li>
+    <li><strong>Save integrity.</strong> Because progress is a function of facts, the save format is small and inspectable, and a reload replays the same derivation.</li>
+    <li><strong>Auditable safety.</strong> A reviewer can search the core for network or filesystem primitives and find none; the boundary is structural, not a coding convention.</li>
+  </ul>
+
+  <h2>Runtime data flow</h2>
+  <pre><code>keystroke
+  └─ TerminalPane (xterm.js input, line editing, history)
+       └─ execute(input, context)            src/sim/terminal.ts
+            ├─ parse: allowlist → command → args (metacharacters rejected)
+            ├─ read: fs.ts / network.ts / crypto.ts / missions.ts
+            ├─ mutate: session-local cwd, connections, discovered hosts
+            └─ return { lines, facts }
+                 └─ GameProvider.addFacts(facts)
+                      └─ advance(state, facts)      src/sim/engine.ts
+                           ├─ union facts (deduplicated)
+                           ├─ award objective XP once
+                           ├─ complete missions, add mission:&lt;id&gt;:complete
+                           └─ unlock achievements to a fixed point
+                                └─ setState → localStorage → re-render</code></pre>
+
+  <p>Note that the terminal never writes XP directly. It only produces facts. This keeps a single authority for rewards and makes the interpreter safely retryable: repeating an action cannot double-count it.</p>
+</div>
+
+<!-- ============================ 04 CORE IDEA ============================ -->
+<div class="section-block">
+  <h1 class="section"><span class="num">04</span>The core idea: fact-driven state resolution</h1>
+
+  <p class="lead">The central methodology of this project is a one-way pipeline: interactions produce <strong>facts</strong>, facts satisfy <strong>objectives</strong>, completed objectives complete <strong>missions</strong>, and missions plus statistics unlock <strong>achievements</strong>. XP is a derived consequence, never an input.</p>
+
+  <figure>
+    <svg class="diagram" viewBox="0 0 760 210" xmlns="http://www.w3.org/2000/svg" font-family="Segoe UI, Arial" font-size="10">
+      <defs>
+        <marker id="arw2" markerWidth="9" markerHeight="9" refX="7" refY="3" orient="auto">
+          <path d="M0,0 L0,6 L7,3 z" fill="#0b7a4b"/>
+        </marker>
+      </defs>
+      <rect x="14" y="52" width="120" height="66" rx="4" fill="#eef8fc" stroke="#9fc9db"/>
+      <text x="74" y="78" text-anchor="middle" fill="#0b5d78" font-weight="700" font-size="9">INTERACTION</text>
+      <text x="74" y="94" text-anchor="middle" fill="#16202b">command · puzzle</text>
+      <text x="74" y="107" text-anchor="middle" fill="#16202b">lab finding · report</text>
+
+      <rect x="164" y="52" width="120" height="66" rx="4" fill="#f2fbf6" stroke="#bfe9d2"/>
+      <text x="224" y="78" text-anchor="middle" fill="#0b6b42" font-weight="700" font-size="9">FACT</text>
+      <text x="224" y="94" text-anchor="middle" fill="#16202b" font-family="Consolas" font-size="8.5">scan:10.0.4.0/24</text>
+      <text x="224" y="107" text-anchor="middle" fill="#16202b" font-family="Consolas" font-size="8.5">trace:172.31.9.13</text>
+
+      <rect x="314" y="52" width="120" height="66" rx="4" fill="#f2fbf6" stroke="#bfe9d2"/>
+      <text x="374" y="78" text-anchor="middle" fill="#0b6b42" font-weight="700" font-size="9">OBJECTIVE</text>
+      <text x="374" y="94" text-anchor="middle" fill="#16202b">requires[] satisfied</text>
+      <text x="374" y="107" text-anchor="middle" fill="#16202b">→ + XP, once</text>
+
+      <rect x="464" y="52" width="120" height="66" rx="4" fill="#f2fbf6" stroke="#bfe9d2"/>
+      <text x="524" y="78" text-anchor="middle" fill="#0b6b42" font-weight="700" font-size="9">MISSION</text>
+      <text x="524" y="94" text-anchor="middle" fill="#16202b">all objectives done</text>
+      <text x="524" y="107" text-anchor="middle" fill="#16202b">→ + bonus, fact</text>
+
+      <rect x="614" y="52" width="132" height="66" rx="4" fill="#fdf7ec" stroke="#f0dcb6"/>
+      <text x="680" y="78" text-anchor="middle" fill="#8a5a08" font-weight="700" font-size="9">ACHIEVEMENT</text>
+      <text x="680" y="94" text-anchor="middle" fill="#16202b">checks on full state</text>
+      <text x="680" y="107" text-anchor="middle" fill="#16202b">→ + XP, once</text>
+
+      <line x1="136" y1="85" x2="160" y2="85" stroke="#0b7a4b" stroke-width="1.5" marker-end="url(#arw2)"/>
+      <line x1="286" y1="85" x2="310" y2="85" stroke="#0b7a4b" stroke-width="1.5" marker-end="url(#arw2)"/>
+      <line x1="436" y1="85" x2="460" y2="85" stroke="#0b7a4b" stroke-width="1.5" marker-end="url(#arw2)"/>
+      <line x1="586" y1="85" x2="610" y2="85" stroke="#0b7a4b" stroke-width="1.5" marker-end="url(#arw2)"/>
+
+      <path d="M680,124 L680,150 L224,150 L224,124" fill="none" stroke="#9fb6c4" stroke-width="1.2" stroke-dasharray="3 3" marker-end="url(#arw2)"/>
+      <text x="452" y="167" text-anchor="middle" fill="#5b6b7c" font-size="8.5">achievement unlock can add facts, so resolution repeats to a fixed point (max 8 passes)</text>
+      <text x="452" y="188" text-anchor="middle" fill="#5b6b7c" font-size="8.5">state is immutable: every step returns a new object</text>
+    </svg>
+    <figcaption><b>Figure 2.</b> The resolution pipeline implemented in <code>src/sim/engine.ts</code>.</figcaption>
+  </figure>
+
+  <h2>Why facts rather than flags or a script</h2>
+  <table>
+    <thead><tr><th style="width:26%">Approach</th><th>Weakness</th><th style="width:32%">Outcome here</th></tr></thead>
+    <tr><td>Scripted mission state machine</td><td>Brittle: any alternate order breaks it; the UI becomes the authority.</td><td>Rejected.</td></tr>
+    <tr><td>Direct XP calls from components</td><td>Double-award on re-render or revisit; UI can be manipulated; hard to test.</td><td>Rejected.</td></tr>
+    <tr><td>Boolean "missionComplete" flags</td><td>All-or-nothing: no partial progress, no evidence trail, no cross-mission dependencies.</td><td>Rejected.</td></tr>
+    <tr><td><strong>Append-only fact set + derived state</strong></td><td>Requires discipline in naming facts and keeping resolution pure.</td><td><strong>Adopted.</strong></td></tr>
+  </table>
+
+  <p>Facts are short, namespaced strings. Their prefixes encode the producing subsystem, which keeps the vocabulary small and makes debugging trivial: reading a save tells you exactly what the player has done.</p>
+
+  <table>
+    <thead><tr><th style="width:24%">Prefix</th><th>Meaning</th><th style="width:34%">Example</th></tr></thead>
+    <tr><td class="mono">scan:</td><td>A subnet was enumerated.</td><td class="mono">scan:10.0.9.0/24</td></tr>
+    <tr><td class="mono">inspect:</td><td>A host or file was examined.</td><td class="mono">inspect:core-01</td></tr>
+    <tr><td class="mono">connect:</td><td>Authentication to a host succeeded.</td><td class="mono">connect:db-01</td></tr>
+    <tr><td class="mono">read:</td><td>A specific file was read.</td><td class="mono">read:/var/vault/README.md</td></tr>
+    <tr><td class="mono">analyze:</td><td>Metadata or a beacon pattern was analysed.</td><td class="mono">analyze:beacon</td></tr>
+    <tr><td class="mono">decrypt:</td><td>A sealed file was decrypted successfully.</td><td class="mono">decrypt:/ghost/final.vault</td></tr>
+    <tr><td class="mono">trace:</td><td>A route was followed to an external relay.</td><td class="mono">trace:172.31.9.13</td></tr>
+    <tr><td class="mono">logs:</td><td>A log source was reviewed.</td><td class="mono">logs:auth</td></tr>
+    <tr><td class="mono">puzzle:</td><td>A mission cipher was solved in the lab or terminal.</td><td class="mono">puzzle:m5-passphrase</td></tr>
+    <tr><td class="mono">forensics:</td><td>A generated case was solved or its timeline rebuilt.</td><td class="mono">forensics:case-solved</td></tr>
+    <tr><td class="mono">report:</td><td>A validated mission report was submitted.</td><td class="mono">report:m4</td></tr>
+    <tr><td class="mono">mission:</td><td>Completion marker used for unlock gating.</td><td class="mono">mission:m2:complete</td></tr>
+  </table>
+
+  <h2>The algorithm</h2>
+  <pre><code>export function advance(state, incoming): AdvanceResult {
+  facts = unique(state.facts ∪ incoming)
+  awarded = { every objective already satisfied by state.facts }   // no retro-awards
+
+  repeat at most 8 times:
+    for each mission, for each objective:
+      if objective.requires ⊆ facts and not already awarded:
+        award XP, log activity, mark awarded
+    for each mission whose objectives are all satisfied:
+      if not completed: add bonus XP, set completedAt,
+                        add "mission:&lt;id&gt;:complete" to facts
+
+  repeat at most 8 times:                     // achievements may add facts
+    for each achievement not held:
+      if achievement.check(state): award XP, log activity
+
+  return new state, xpGained, objectives, completedMissions, unlocked</code></pre>
+
+  <p>Two properties fall out of this design and are covered by tests:</p>
+  <ul>
+    <li><strong>Idempotency.</strong> Calling <code>advance</code> twice with the same facts awards nothing the second time, because both objectives and achievements are guarded by their own sets.</li>
+    <li><strong>Determinism.</strong> The same fact set always produces the same XP, the same mission states and the same achievement set. The save is therefore a proof of progress rather than a claim of it.</li>
+  </ul>
+
+  <div class="callout blue">
+    <span class="label">Design detail: the awarded-set guard</span>
+    <p>On load, objectives that are already satisfied are pre-marked as awarded without paying XP, because their XP was paid when the fact first arrived. This prevents a save-merge or a replayed action from inflating the total, while still rendering the checklist correctly.</p>
+  </div>
+</div>
+
+<!-- ============================ 05 TECH ============================ -->
+<div class="section-block newpage">
+  <h1 class="section"><span class="num">05</span>Technology selection and rationale</h1>
+
+  <p class="lead">Every dependency answers a specific requirement. The test applied was: does this library remove a category of bugs or a large amount of undifferentiated work, without compromising the "real logic" constraint? Anything that only produced decoration was written by hand instead.</p>
+
+  <h2>Frontend platform</h2>
+  <table>
+    <thead><tr><th style="width:17%">Technology</th><th style="width:22%">Role</th><th>Why this choice</th><th style="width:20%">Alternative rejected</th></tr></thead>
+    <tr>
+      <td><strong>React 18</strong></td>
+      <td>UI composition</td>
+      <td>Component model fits a multi-panel workstation; concurrent rendering keeps terminal output responsive while panels update; the largest ecosystem for the visual libraries used here.</td>
+      <td>Svelte/Vue — smaller ecosystems for React Flow and xterm bindings.</td>
+    </tr>
+    <tr>
+      <td><strong>TypeScript 5.6 (strict)</strong></td>
+      <td>Language</td>
+      <td>The simulation is a graph of discriminated data: hosts, services, facts, objectives, puzzle kinds. Static types make illegal states unrepresentable and catch refactors across ten modules. Strict mode is enabled, and the build fails on type errors.</td>
+      <td>Plain JavaScript — loses the safety that makes a 7,000-line simulation maintainable.</td>
+    </tr>
+    <tr>
+      <td><strong>Vite 5</strong></td>
+      <td>Dev server and bundler</td>
+      <td>Native ESM dev server starts in under a second and gives instant HMR while iterating on terminal behaviour; Rollup production output is small and deterministic; first-class Vitest integration shares the same transform pipeline.</td>
+      <td>Create React App — deprecated and slow; webpack — configuration overhead with no benefit here.</td>
+    </tr>
+    <tr>
+      <td><strong>Tailwind CSS 3</strong></td>
+      <td>Styling</td>
+      <td>The design is a dense, themeable utility surface (spacing, borders, glow, state colours). Utility classes keep styling next to markup, and CSS variables drive the five themes without duplicating stylesheets. Purge keeps the production CSS small.</td>
+      <td>CSS-in-JS — runtime cost and extra bundle; hand-written CSS — slow to keep consistent across nine pages.</td>
+    </tr>
+    <tr>
+      <td><strong>React Router 6 (hash)</strong></td>
+      <td>Navigation</td>
+      <td>Hash routing means the static build works on any host with no rewrite rules — important for a project that must deploy to plain object storage as well as Vercel. Route-level code splitting keeps the first load small.</td>
+      <td>Browser-history routing — requires server rewrites; a custom switch — loses deep links and back/forward.</td>
+    </tr>
+    <tr>
+      <td><strong>Framer Motion 11</strong></td>
+      <td>Motion</td>
+      <td>Panel transitions, mission reveals and the boot sequence need orchestrated, interruptible animation. Declarative variants keep timing out of component logic, and it respects reduced-motion preferences.</td>
+      <td>CSS keyframes — fine for simple fades, awkward for staggered, interruptible sequences; GSAP — heavier and imperative.</td>
+    </tr>
+    <tr>
+      <td><strong>Lucide React</strong></td>
+      <td>Icons</td>
+      <td>Consistent stroke-based icon set that matches the terminal aesthetic, tree-shaken per icon, no runtime font.</td>
+      <td>Font Awesome — larger payload and inconsistent weights.</td>
+    </tr>
+  </table>
+
+  <h2>Interaction and visualisation</h2>
+  <table>
+    <thead><tr><th style="width:17%">Technology</th><th style="width:22%">Role</th><th>Why this choice</th><th style="width:20%">Alternative rejected</th></tr></thead>
+    <tr>
+      <td><strong>xterm.js 6</strong></td>
+      <td>Terminal rendering</td>
+      <td>Implements the hard parts of a terminal surface correctly: a character grid, cursor and selection, scrollback, ANSI colour, keyboard handling, and a fit addon for resizing. Critically, it is used <em>only</em> as a renderer — the interpreter, completion and history are custom, so the "real logic" requirement is met.</td>
+      <td>A styled <code>&lt;div&gt;</code> — recreating selection, scrollback and monospace grid behaviour is error-prone and never feels right; writing a full ANSI parser — unnecessary reinvention.</td>
+    </tr>
+    <tr>
+      <td><strong>@xyflow/react 12</strong></td>
+      <td>Network topology</td>
+      <td>Provides pan, zoom, node positioning, edges and custom node rendering out of the box. The topology is data-driven from <code>network.ts</code>, so hidden hosts simply do not appear until their discovery fact exists.</td>
+      <td>D3 force graph — beautiful but non-deterministic layout is wrong for a reconnaissance map; hand-built SVG — significant interaction work.</td>
+    </tr>
+    <tr>
+      <td><strong>Three.js 0.170</strong></td>
+      <td>Landing hero</td>
+      <td>A single WebGL scene (a rotating wireframe core with glowing particles) gives the landing page its identity. Scoped to one component, lazy-loaded, and paused when the tab is hidden.</td>
+      <td>CSS 3D — cannot produce the depth or lighting; a static image — loses the "live system" feel.</td>
+    </tr>
+    <tr>
+      <td><strong>D3 scale + shape</strong></td>
+      <td>Sparkline</td>
+      <td>Only the two micro-modules needed to map XP history to a path, not the full D3 bundle. Demonstrates using the right amount of a library.</td>
+      <td>Full D3 — hundreds of kilobytes for one line chart.</td>
+    </tr>
+  </table>
+
+  <h2>Backend and persistence</h2>
+  <table>
+    <thead><tr><th style="width:17%">Technology</th><th style="width:22%">Role</th><th>Why this choice</th><th style="width:20%">Alternative rejected</th></tr></thead>
+    <tr>
+      <td><strong>FastAPI</strong></td>
+      <td>HTTP API</td>
+      <td>Typed request/response models via Pydantic, automatic OpenAPI documentation at <code>/docs</code>, dependency injection for the authenticated user, and native async support. It keeps the API layer thin and self-documenting.</td>
+      <td>Express — weaker validation story; Flask — no built-in schema or dependency system.</td>
+    </tr>
+    <tr>
+      <td><strong>SQLAlchemy 2 + Alembic-ready models</strong></td>
+      <td>ORM and schema</td>
+      <td>Declarative typed models map cleanly to the twelve-table design, relationships express cascading ownership, and the same code runs on SQLite for local development and PostgreSQL in production.</td>
+      <td>Raw SQL — more boilerplate and no relationship graph; MongoDB — the data is inherently relational (users own progress, sessions own history).</td>
+    </tr>
+    <tr>
+      <td><strong>PostgreSQL 16</strong></td>
+      <td>Production database</td>
+      <td>Strong constraints, JSONB-compatible columns for fact arrays, reliable concurrency and a managed offering on every major platform. The schema uses real foreign keys and unique constraints rather than trusting the application.</td>
+      <td>SQLite in production — fine for a demo, but weak under concurrent writes; MySQL — no decisive advantage here.</td>
+    </tr>
+    <tr>
+      <td><strong>PBKDF2-HMAC-SHA256</strong></td>
+      <td>Password hashing</td>
+      <td>Available in the Python standard library, FIPS-approved, and 260,000 iterations is a defensible cost factor. Per-user random salt; comparison via <code>hmac.compare_digest</code> to avoid timing leaks.</td>
+      <td>Plain SHA-256 — catastrophically wrong for passwords; bcrypt/argon2 — better in isolation, but add a native dependency that complicates container builds for a demo service.</td>
+    </tr>
+    <tr>
+      <td><strong>JWT (HS256)</strong></td>
+      <td>Sessions</td>
+      <td>Stateless bearer tokens suit a horizontally scaled API and a decoupled SPA. Tokens carry <code>sub</code>, <code>exp</code> and <code>iss</code>, and decoding validates issuer and expiry.</td>
+      <td>Server sessions — require shared state; opaque tokens — need a lookup table.</td>
+    </tr>
+    <tr>
+      <td><strong>localStorage</strong></td>
+      <td>Client save</td>
+      <td>The product is local-first: it must be playable with no account and no server. A single versioned JSON document is simple, inspectable and fast, and it is wrapped in try/catch so private-mode failures degrade gracefully.</td>
+      <td>IndexedDB — asynchronous complexity for a &lt;100 KB document; cookies — size limits and needless transmission.</td>
+    </tr>
+  </table>
+
+  <h2>Verification and delivery</h2>
+  <table>
+    <thead><tr><th style="width:17%">Technology</th><th style="width:22%">Role</th><th>Why this choice</th><th style="width:20%">Alternative rejected</th></tr></thead>
+    <tr>
+      <td><strong>Vitest 2</strong></td>
+      <td>Unit tests</td>
+      <td>Shares Vite's transform pipeline, so tests import the same TypeScript modules the app does with zero extra configuration, and runs in a Node environment where the pure core belongs.</td>
+      <td>Jest — separate transform config and slower startup for an ESM/Vite project.</td>
+    </tr>
+    <tr>
+      <td><strong>Playwright</strong></td>
+      <td>End-to-end tests</td>
+      <td>Drives a real Chromium against the dev server and verifies the full loop in a browser, including xterm input. Trace and video artefacts make failures diagnosable.</td>
+      <td>Cypress — weaker multi-tab and WebGL support; manual testing — not repeatable in CI.</td>
+    </tr>
+    <tr>
+      <td><strong>Pytest</strong></td>
+      <td>API tests</td>
+      <td>FastAPI's <code>TestClient</code> plus an isolated in-memory SQLite database per test session gives real HTTP-level coverage without external services.</td>
+      <td>Postman collections — not part of CI; unittest — more verbose fixtures.</td>
+    </tr>
+    <tr>
+      <td><strong>Docker + nginx</strong></td>
+      <td>Packaging</td>
+      <td>Multi-stage builds produce a tiny static frontend image (nginx) and a slim Python API image. nginx also proxies <code>/api</code>, so the browser sees one origin and CORS is a non-issue in the composed stack.</td>
+      <td>Node server for static files — larger image, no caching defaults; single-container monolith — couples release cycles.</td>
+    </tr>
+    <tr>
+      <td><strong>GitHub Actions</strong></td>
+      <td>CI</td>
+      <td>One workflow typechecks, runs unit tests, runs API tests, builds the bundle and builds both images on every push, so regressions are caught before review.</td>
+      <td>Manual gates — unreliable and slow.</td>
+    </tr>
+    <tr>
+      <td><strong>Vercel + Render</strong></td>
+      <td>Hosting</td>
+      <td>Vercel serves the static SPA from a global edge with correct asset caching; Render provisions the API and PostgreSQL from a declarative <code>render.yaml</code>, including generated secrets.</td>
+      <td>A single VPS — more operational work than this project warrants.</td>
+    </tr>
+  </table>
+
+  <div class="callout warn">
+    <span class="label">Deliberate omissions</span>
+    <p>No state-management library (Redux/Zustand): the shared state is one document with a dozen operations, so a typed context plus reducers is smaller and clearer. No UI component kit: the workstation look is specific, and a generic kit would be fought rather than used. No CSS-in-JS runtime: themes are CSS variables.</p>
+  </div>
+</div>
+
+<!-- ============================ 06 SUBSYSTEMS ============================ -->
+<div class="section-block newpage">
+  <h1 class="section"><span class="num">06</span>Simulation subsystems</h1>
+
+  <p class="lead">Five modules form the world. Each is deterministic, framework-free and independently tested. Together they answer the question "what does the machine know?" — the interpreter only decides how to ask.</p>
+
+  <h2>6.1 The command interpreter</h2>
+  <p><code>src/sim/terminal.ts</code> is the largest and most consequential module. It is not a shell wrapper: it does not spawn processes, read the host filesystem or open sockets. It is a registry of command definitions with typed handlers over an immutable session context.</p>
+
+  <h3>Execution pipeline</h3>
+  <ol>
+    <li><strong>Sanitise.</strong> The line is rejected if it contains shell metacharacters (<code>; &amp; | &gt; &lt; $ `</code>). This is not cosmetic: it makes injection-style input impossible to express, and it is covered by tests.</li>
+    <li><strong>Tokenise.</strong> Whitespace splitting with quote awareness, so paths and passwords with spaces behave predictably.</li>
+    <li><strong>Resolve.</strong> The first token must exist in the allowlist. Unknown commands return a clear <em>command not found</em> with a suggestion, never an improvised response.</li>
+    <li><strong>Validate.</strong> Each command declares its arguments. <code>scan</code> accepts only subnets present in the network model; <code>connect</code> requires a known host; <code>decrypt</code> requires a file and a key.</li>
+    <li><strong>Execute.</strong> The handler reads the session context (cwd, connections, discovered hosts, facts) and returns lines plus zero or more facts.</li>
+    <li><strong>Record.</strong> History is stored per session; the command counter increments; facts flow to the engine.</li>
+  </ol>
+
+  <h3>Command families</h3>
+  <table>
+    <thead><tr><th style="width:18%">Family</th><th style="width:42%">Commands</th><th>Design intent</th></tr></thead>
+    <tr><td>General</td><td class="mono">help, clear, whoami, date, history, status, exit</td><td>Orient the player and expose state without breaking immersion.</td></tr>
+    <tr><td>Filesystem</td><td class="mono">ls [-a], cd, pwd, cat, mkdir, tree</td><td>Make evidence discoverable through exploration, including hidden files.</td></tr>
+    <tr><td>Recon</td><td class="mono">scan, inspect, trace</td><td>Turn the static host model into a progressive map; discovery gates visibility.</td></tr>
+    <tr><td>Access</td><td class="mono">connect, disconnect, crack</td><td>Authenticate with recovered phrases; <code>crack</code> is intentionally a failing simulation to avoid glorifying brute force.</td></tr>
+    <tr><td>Analysis</td><td class="mono">analyze, decrypt, logs</td><td>Reward reading metadata and logs rather than guessing.</td></tr>
+    <tr><td>System</td><td class="mono">processes, memory, uptime, neofetch, theme</td><td>Furnish the environment with plausible, internally consistent output.</td></tr>
+  </table>
+
+  <h3>Completion and editing</h3>
+  <p>Tab completion is context-aware: commands complete from the registry, paths from the filesystem, hosts from those already discovered, log sources and themes from their enumerations. History is per terminal session and navigated with the arrow keys; <code>Ctrl+C</code> cancels the current line and <code>Ctrl+L</code> clears the screen. None of this requires a server.</p>
+
+  <h2>6.2 The virtual filesystem</h2>
+  <p><code>src/sim/fs.ts</code> builds an in-memory tree at module load from a seed description. Paths are normalised lexically: <code>.</code> and <code>..</code> are resolved, repeated slashes collapse, and the result is clamped to the simulation root, so <code>cd ../../../../etc</code> cannot escape. Directories hold files with content, permissions and timestamps; encrypted payloads are stored separately and can only be read after a successful <code>decrypt</code>.</p>
+  <pre><code>/
+├─ home/ghost/        notes.txt, .ghost.key (hidden), tools/
+├─ etc/               recovery.notice, hosts, motd
+├─ var/
+│  ├─ log/            auth.log, net.log, ghost.log
+│  └─ vault/          README.md, key.b64, archive.enc
+└─ ghost/             final.vault</code></pre>
+  <p>The filesystem is also the delivery mechanism for narrative. Reading <code>/etc/recovery.notice</code> tells the player that the recovery phrase is a Caesar shift of four; reading the vault manifest explains that the key is encoded, not encrypted. The world teaches its own mechanics.</p>
+
+  <h2>6.3 The network model</h2>
+  <p><code>src/sim/network.ts</code> defines fourteen hosts across four subnets. Each host carries an id, IP, operating system, role, description, services with ports and versions, and a <strong>visibility rule</strong>: either public, or gated behind a specific fact.</p>
+  <table>
+    <thead><tr><th style="width:22%">Subnet</th><th style="width:24%">Label</th><th>Narrative function</th></tr></thead>
+    <tr><td class="mono">10.0.4.0/24</td><td>EDGE-PERIMETER</td><td>The forgotten company perimeter: gateway, firewall, web server, legacy database, two workstations.</td></tr>
+    <tr><td class="mono">10.0.9.0/24</td><td>SENSOR-MESH</td><td>Telemetry noise hiding one anomalous appliance and the ghost relay.</td></tr>
+    <tr><td class="mono">10.0.0.0/24</td><td>MIRROR-CORE</td><td>Restricted core, revealed only after the forensics case closes.</td></tr>
+    <tr><td class="mono">172.31.9.0/24</td><td>EXTERNAL-RELAY</td><td>Outside the perimeter. Observable after tracing, never connectable.</td></tr>
+  </table>
+  <p>Discovery is deliberately asymmetric. <code>ghost-relay</code> and <code>ext-13</code> do not exist in the UI until <code>trace:172.31.9.13</code>; the entire mirror-core subnet stays hidden until <code>mission:m4:complete</code>. The topology therefore grows with the player's understanding, which is both a gameplay reward and an accurate model of how reconnaissance works: you cannot map what you have not reached.</p>
+  <p>Edges are filtered by endpoint visibility, so the graph never shows a link to a host the player has not discovered. Positions are fixed coordinates, producing a stable layout that reads like a network diagram rather than a physics toy.</p>
+
+  <h2>6.4 Cryptography and encoding</h2>
+  <p><code>src/sim/crypto.ts</code> performs real arithmetic on fictional data. Nothing here is a real cryptosystem, and the UI says so; the educational value is in the distinctions.</p>
+  <table>
+    <thead><tr><th style="width:20%">Tool</th><th>Implementation</th><th style="width:34%">Lesson it teaches</th></tr></thead>
+    <tr><td>Caesar</td><td>Modular shift over A–Z and a–z, digits and punctuation untouched.</td><td>Fixed substitution is broken by frequency analysis.</td></tr>
+    <tr><td>Vigenère</td><td>Repeating keyword shifts, correct wrap-around in both directions.</td><td>Polyalphabetic ciphers resist simple frequency analysis, but not Kasiski or computation.</td></tr>
+    <tr><td>Base64</td><td>UTF-8 → bytes → binary string → <code>btoa</code>; decode reverses it with validation.</td><td>Encoding is reversible by anyone; it is not encryption.</td></tr>
+    <tr><td>Binary / hex</td><td>Byte-level conversion with strict validation (8-bit groups, even hex digits).</td><td>Representation is not protection.</td></tr>
+    <tr><td>Hash identifier</td><td>Length and prefix signatures for MD5, SHA-1, SHA-256, SHA-512, DES crypt, CRC32, bcrypt, Argon2, with confidence levels.</td><td>Length is a hint, not proof; context matters.</td></tr>
+    <tr><td>Password strength</td><td>Character-class pool, entropy estimate, breach-phrase check, repetition and year heuristics, actionable suggestions.</td><td>Length and unpredictability dominate; breached phrases cap the score.</td></tr>
+    <tr><td>Practice generator</td><td>Seeded random selection across seven puzzle kinds with hints and explanations.</td><td>Deliberate practice after the campaign.</td></tr>
+  </table>
+  <p>Mission puzzles are generated by the same primitives, so the cipher shown in the lab is mathematically the cipher guarding the password. There is no lookup table of answers in the UI: the player decodes, and the decoded string is what <code>connect</code> or <code>decrypt</code> accepts.</p>
+
+  <h2>6.5 Forensics laboratory</h2>
+  <p><code>src/sim/forensics.ts</code> generates an incident from a numeric seed using a small deterministic PRNG (mulberry32). The same seed always yields the same host, attacker, target user, persistence account, hour and number of failed attempts — a property the tests assert.</p>
+  <p>The generated log contains deliberate noise: routine accepted logins, a service health check, a normal SMB close, a successful backup. Inside that noise sits the actual intrusion chain:</p>
+  <pre><code>failed password × N   →  accepted password (same source)  →  useradd (persistence)
+                      →  ownership change  →  outbound TLS to 172.31.9.13  →  cron execution</code></pre>
+  <p>The player must submit two things: the source of the intrusion and the exact event that established persistence. Grading is field-level, so partial understanding receives partial feedback. A written explanation and a triage checklist are revealed only after submission, turning the lab into a debrief rather than a quiz.</p>
+
+  <div class="callout">
+    <span class="label">Methodology note</span>
+    <p>Seeded generation was chosen over static fixtures because it makes the lab replayable while remaining testable. A static case can be memorised; a seeded case can be regenerated and verified. Determinism is what makes randomness compatible with grading.</p>
+  </div>
+</div>
+
+<!-- ============================ 07 MISSIONS ============================ -->
+<div class="section-block">
+  <h1 class="section"><span class="num">07</span>Mission and progression design</h1>
+
+  <p class="lead">The campaign is five acts. Each introduces one reasoning skill and then requires it inside a larger chain, so the final mission is a synthesis rather than a new mechanic.</p>
+
+  <h2>7.1 Mission ladder</h2>
+  <table>
+    <thead><tr><th style="width:5%">#</th><th style="width:20%">Mission</th><th style="width:11%">Difficulty</th><th>Core skill and chain</th><th style="width:10%">XP</th></tr></thead>
+    <tr>
+      <td>1</td><td><strong>The Forgotten Server</strong><br><span class="small">COLD BOOT</span></td><td>Beginner</td>
+      <td>Perimeter reconnaissance → host inspection → Caesar recovery → authenticated access → report. Teaches that enumeration precedes exploitation.</td>
+      <td>250 + 150</td>
+    </tr>
+    <tr>
+      <td>2</td><td><strong>The Encrypted Archive</strong><br><span class="small">SEALED ROOM</span></td><td>Beginner</td>
+      <td>Manifest reading → metadata analysis → base64 key recovery → decryption → report. Teaches the encoding/encryption distinction.</td>
+      <td>275 + 180</td>
+    </tr>
+    <tr>
+      <td>3</td><td><strong>Operation Ghost Signal</strong><br><span class="small">DEAD AIR</span></td><td>Intermediate</td>
+      <td>Mesh scan → log review → beacon analysis → route trace → relay inspection → report. Teaches signal-versus-noise reasoning.</td>
+      <td>300 + 220</td>
+    </tr>
+    <tr>
+      <td>4</td><td><strong>Digital Forensics</strong><br><span class="small">COLD TRAIL</span></td><td>Advanced</td>
+      <td>Auth log review → generated case → timeline reconstruction → report. Teaches correlation and the pivot after a failed-login burst.</td>
+      <td>275 + 280</td>
+    </tr>
+    <tr>
+      <td>5</td><td><strong>The Final Protocol</strong><br><span class="small">GHOST PROTOCOL</span></td><td>Expert</td>
+      <td>Prior completion gate → core scan → inspection → Vigenère passphrase → final vault → report. Synthesises all four skills.</td>
+      <td>470 + 500</td>
+    </tr>
+  </table>
+
+  <h2>7.2 Why this order</h2>
+  <p>The sequence follows the actual shape of an investigation rather than a difficulty slider. Mission 1 establishes the grammar: scan, read, decode, connect, report. Mission 2 removes the terminal hint and makes the player reason about a file's metadata. Mission 3 adds ambiguity — the mesh is full of legitimate heartbeats, and only jitter and direction distinguish the intruder. Mission 4 changes the medium from network to host logs and introduces time as the organising axis. Mission 5 withholds the destination until act four is closed, forcing synthesis.</p>
+  <p>Each mission's report question is answerable only from evidence the player has already seen. This is deliberate: the report is a comprehension check, not a memory test.</p>
+
+  <h2>7.3 Objective design and gating</h2>
+  <p>Objectives are declared as data: an id, a label, a list of required facts, an XP value and an optional hint. The engine does not know what a mission "is"; it only knows set inclusion. This has two useful consequences: objectives can depend on facts from other missions (mission 5 opens with a four-mission completion requirement), and new content can be added without touching the engine.</p>
+  <p>Unlocking is sequential by order: mission <em>n</em> is available when every mission with a lower order is complete. This preserves narrative causality without hard-coding mission ids into the unlock logic.</p>
+
+  <h2>7.4 XP economy</h2>
+  <p>XP sources are objective awards (25–150), mission completion bonuses (150–500), puzzle solves (30–120), practice challenges (30) and achievements (25–300). The economy was tuned against the rank thresholds so that a completionist finishes the campaign around the upper-middle ranks, with the top rank reachable through practice and achievements rather than through the campaign alone.</p>
+  <table>
+    <thead><tr><th>Rank</th><th>XP threshold</th><th>Tagline</th></tr></thead>
+    <tr><td>Script Kiddie</td><td class="mono">0</td><td>Curious, loud, and one click from disaster.</td></tr>
+    <tr><td>Terminal Explorer</td><td class="mono">250</td><td>You can move without breaking things. Mostly.</td></tr>
+    <tr><td>Junior Analyst</td><td class="mono">800</td><td>You read logs before you touch anything.</td></tr>
+    <tr><td>Security Specialist</td><td class="mono">1,600</td><td>Method beats luck.</td></tr>
+    <tr><td>Cyber Operative</td><td class="mono">2,600</td><td>You think in attack paths.</td></tr>
+    <tr><td>Elite Hacker</td><td class="mono">4,000</td><td>The perimeter is a suggestion.</td></tr>
+    <tr><td>Ghost Protocol</td><td class="mono">6,000</td><td>No trace. No packet. No doubt.</td></tr>
+  </table>
+  <p>Levels advance every 250 XP, independent of ranks, giving a steady short-term signal alongside the long-term rank ladder.</p>
+
+  <h2>7.5 Achievements</h2>
+  <p>Twelve achievements reward breadth rather than repetition: first command, first scan, first puzzle, five puzzles, archive decryption, relay trace, forensic reconstruction, first mission, all missions, fifty commands, the hidden key file, and reaching the top rank. Two are secret and are not shown until earned, which rewards exploration.</p>
+  <p>Because achievements are predicates over the whole state, they can be added retroactively: a new achievement evaluated against an existing save unlocks on the next resolution if its condition already holds, without a migration.</p>
+
+  <h2>7.6 Report validation</h2>
+  <p>Each mission defines one question, one accepted answer and one hint. Comparison is trimmed and case-insensitive, which keeps the check forgiving about formatting while remaining exact about content. A correct answer produces <code>report:&lt;id&gt;</code>, the final objective of every mission — so a mission cannot be completed by terminal actions alone.</p>
+
+  <div class="grid-3">
+    <div class="card"><span class="stat">5</span><h3>Missions</h3><p>Each with 4–6 objectives and a validated report.</p></div>
+    <div class="card"><span class="stat">26</span><h3>Objectives</h3><p>Every one requires a distinct evidence fact.</p></div>
+    <div class="card"><span class="stat">12</span><h3>Achievements</h3><p>Two hidden, all derived from state.</p></div>
+  </div>
+</div>
+
+<!-- ============================ 08 SECURITY ============================ -->
+<div class="section-block">
+  <h1 class="section"><span class="num">08</span>Security model and ethical boundaries</h1>
+
+  <p class="lead">A project that imitates offensive security must be safe by construction. The design rule was: the dangerous capability should not exist in the codebase at all, so that no configuration, prompt or future change can enable it accidentally.</p>
+
+  <h2>8.1 What the application cannot do</h2>
+  <table>
+    <thead><tr><th style="width:30%">Capability</th><th>Enforcement</th></tr></thead>
+    <tr><td>Execute host commands</td><td>There is no process API in the core. The interpreter dispatches only to internal TypeScript handlers; unknown input is rejected.</td></tr>
+    <tr><td>Read or write the real filesystem</td><td>The filesystem is an in-memory object graph built from seed data. No <code>fs</code> import exists in <code>src/sim</code>.</td></tr>
+    <tr><td>Open sockets, DNS lookups, HTTP requests</td><td>No network primitive exists in the simulation core. Hosts are records; <code>scan</code> filters an array.</td></tr>
+    <tr><td>Reach a public address</td><td><code>scan</code> accepts only the four modelled CIDRs. Addresses in output are fictional documentation ranges.</td></tr>
+    <tr><td>Brute-force a real credential</td><td><code>crack</code> operates on a local model target and intentionally reports failure; there is no credential source.</td></tr>
+    <tr><td>Execute injected shell syntax</td><td>Lines containing <code>; &amp; | &gt; &lt; $</code> or backticks are refused before tokenisation; tested explicitly.</td></tr>
+    <tr><td>Escape the virtual root</td><td>Path normalisation clamps <code>..</code> at the root; tested with traversal attempts.</td></tr>
+    <tr><td>Run uploaded code</td><td>There is no upload path, no eval, and no plugin system.</td></tr>
+  </table>
+
+  <h2>8.2 Server-side controls</h2>
+  <ul>
+    <li><strong>Password storage.</strong> PBKDF2-HMAC-SHA256, 260,000 iterations, 16-byte per-user salt, constant-time comparison. Plaintext is never stored or logged.</li>
+    <li><strong>Tokens.</strong> HS256 JWTs signed with a secret from configuration, carrying subject, issuer and expiry (24 hours by default). Decoding validates algorithm, issuer and expiry.</li>
+    <li><strong>Authorisation.</strong> Every progress, history and report query is filtered by the authenticated user's id. Terminal history is additionally checked against session ownership, so guessing an id returns 404 rather than another player's data.</li>
+    <li><strong>Input validation.</strong> Pydantic schemas bound string lengths and enumerate statuses; SQLAlchemy parameterises all queries.</li>
+    <li><strong>Secrets.</strong> Configuration is environment-driven with an obvious insecure default for local development; deployment descriptors generate a real secret. The frontend image contains no credentials.</li>
+    <li><strong>CORS.</strong> Restricted to the configured frontend origin; in the composed Docker stack nginx proxies <code>/api</code> so the browser sees a single origin.</li>
+  </ul>
+
+  <h2>8.3 Threat model</h2>
+  <table>
+    <thead><tr><th style="width:24%">Threat</th><th style="width:14%">Likelihood</th><th>Mitigation</th></tr></thead>
+    <tr><td>A player believes the simulation is real offensive tooling</td><td>Medium</td><td>Persistent "fiction only" notice on the landing page, README, this document and mission copy; all targets use documentation address ranges.</td></tr>
+    <tr><td>Prompt or input injection through the terminal</td><td>Medium</td><td>Allowlist plus metacharacter rejection; no command composes a shell string.</td></tr>
+    <tr><td>Save-file tampering to fake progress</td><td>Low</td><td>Progress is recomputed from facts; editing XP alone is overwritten by the next resolution. (A local single-player save is inherently trusted; this is integrity, not anti-cheat.)</td></tr>
+    <tr><td>Cross-user data access in the API</td><td>Medium</td><td>Ownership scoping on every query, unique constraints, 404 on foreign ids, tested with two accounts.</td></tr>
+    <tr><td>Credential compromise</td><td>Medium</td><td>Slow salted hashing, short-lived tokens, no secrets in the client bundle, environment-based configuration.</td></tr>
+    <tr><td>Denial of service via oversized payloads</td><td>Low</td><td>Schema length bounds and a small, stateless API surface; deployment sits behind a managed proxy.</td></tr>
+  </table>
+
+  <h2>8.4 Ethical stance</h2>
+  <p>The game deliberately avoids the genre's worst habits. There is no "hack your friend's account" framing, no real exploit chain, no stolen-data celebration. The antagonist is fictional, the evidence is synthetic, and the skills rewarded are observation, correlation and clear reporting — the parts of security work that transfer to defending systems. The final mission's reward is understanding, not access.</p>
+</div>
+
+<!-- ============================ 09 FRONTEND ============================ -->
+<div class="section-block newpage">
+  <h1 class="section"><span class="num">09</span>Frontend architecture</h1>
+
+  <h2>9.1 Routes and page responsibilities</h2>
+  <table>
+    <thead><tr><th style="width:18%">Route</th><th>Responsibility</th><th style="width:30%">Notable implementation</th></tr></thead>
+    <tr><td class="mono">/</td><td>Cinematic landing with boot log, campaign preview and capability cards.</td><td>Three.js wireframe core, lazy-loaded and paused when hidden.</td></tr>
+    <tr><td class="mono">/#/dashboard</td><td>Operator profile, rank progress, next objective, mission board, activity stream.</td><td>Derived values only; no local copies of game state.</td></tr>
+    <tr><td class="mono">/#/workspace</td><td>The workstation: multiple terminal windows plus mission, network, status, activity and profile panels.</td><td>Custom window manager with drag, resize, focus and z-order.</td></tr>
+    <tr><td class="mono">/#/missions</td><td>Briefs, objective checklists, hints, report submission.</td><td>Progress computed from facts; reports validated server-side-of-the-UI.</td></tr>
+    <tr><td class="mono">/#/network</td><td>Topology map, device inspector, event feed, subnet coverage.</td><td>React Flow with visibility-filtered nodes and edges.</td></tr>
+    <tr><td class="mono">/#/crypto</td><td>Codec workbench, mission ciphers, practice generator, hash and password tools.</td><td>All transformation through the shared crypto module.</td></tr>
+    <tr><td class="mono">/#/forensics</td><td>Generated incident, log table, timeline ordering, findings form.</td><td>Seed persisted in the save so the case survives reload.</td></tr>
+    <tr><td class="mono">/#/achievements</td><td>Achievement matrix, career ladder, statistics, fictional leaderboard.</td><td>Secret achievements masked until earned.</td></tr>
+    <tr><td class="mono">/#/settings</td><td>Themes, audio, effects, CRT, terminal font size, save export, reset.</td><td>Settings applied via CSS classes and variables on <code>&lt;html&gt;</code>.</td></tr>
+  </table>
+
+  <h2>9.2 State management</h2>
+  <p>A single React context holds the game document and exposes typed operations. The provider:</p>
+  <ul>
+    <li>hydrates from <code>localStorage</code> with schema merging, falling back to a fresh state on any parse failure;</li>
+    <li>persists on every change, catching quota or privacy-mode errors so play continues;</li>
+    <li>applies theme, effects, CRT and font-size as classes and CSS variables, avoiding re-render-heavy style props;</li>
+    <li>detects newly unlocked achievements to trigger a sound, using a ref of previously known ids so reloads do not replay audio;</li>
+    <li>keeps a ref of the latest state for synchronous save export.</li>
+  </ul>
+  <p>Why context instead of a store library: the state is one document, mutations are pure functions, and the number of consumers is moderate. A store would add indirection without removing any real complexity.</p>
+
+  <h2>9.3 The terminal component</h2>
+  <p><code>TerminalPane</code> owns an xterm instance for its lifetime and implements a line editor on top of raw key events: printable input, backspace, arrow-key history, tab completion, Enter to submit, <code>Ctrl+C</code> and <code>Ctrl+L</code>. On submit it calls the interpreter, writes the returned lines, and forwards facts to the game context.</p>
+  <p>Two lifecycle problems were found and fixed during development, both worth recording because they are common with xterm:</p>
+  <div class="callout warn">
+    <span class="label">Engineering notes from real failures</span>
+    <p><strong>Dispose-after-fit exception.</strong> The fit addon could run after the terminal had been disposed during a fast unmount, throwing on a missing <code>dimensions</code> object. Fixed by upgrading to xterm 6 / addon-fit 0.11 and guarding fit calls on a disposed or zero-size element.</p>
+    <p><strong>StrictMode double mount.</strong> React 18's development StrictMode mounts, unmounts and remounts, which detached the xterm DOM node. Removed StrictMode in this app and documented why; the terminal now has a single, stable lifecycle.</p>
+    <p><strong>Hidden-tab rendering.</strong> Browsers pause <code>requestAnimationFrame</code> for hidden tabs, so output queued while the browser panel is closed appears only when the tab becomes visible. This is expected browser behaviour, not an application bug.</p>
+  </div>
+
+  <h2>9.4 The workstation window manager</h2>
+  <p>The workspace is not a grid of cards. It is a small windowing system: each panel has an id, position, size, z-index and open state. Dragging updates position, resizing updates size, clicking raises z-index, and closing removes the window while leaving a launcher. On narrow screens the manager collapses to a stacked, scrollable layout, because drag interactions are hostile on touch.</p>
+  <p>Windows are rendered from data, which keeps the manager generic and lets the same panel appear both in the workspace and on its dedicated page.</p>
+
+  <h2>9.5 Visual system</h2>
+  <ul>
+    <li><strong>Themes.</strong> Five accent palettes (green, amber, cyan, purple, ice) expressed as CSS variables, so a theme change is one class swap with no component logic.</li>
+    <li><strong>CRT treatment.</strong> Scanlines, vignette and subtle flicker are CSS overlays with <code>pointer-events: none</code>, toggleable for readability.</li>
+    <li><strong>Typography.</strong> Monospace for anything machine-authored (terminal, logs, hashes), a compact sans for prose, and tabular figures for statistics.</li>
+    <li><strong>Motion.</strong> Short, purposeful transitions on panel open and mission reveal; no animation blocks input; reduced-motion is respected.</li>
+    <li><strong>Audio.</strong> A small synthesised confirmation tone on achievement unlock, generated with the Web Audio API rather than shipping audio files, and disabled by default in settings if the player prefers silence.</li>
+  </ul>
+
+  <h2>9.6 Screens</h2>
+  <figure>
+    <img src="screenshots/landing.png" alt="Hacker.exe landing page" />
+    <figcaption><b>Figure 3.</b> Landing page at 1440×900: the Three.js core, boot sequence, fiction notice and campaign entry points.</figcaption>
+  </figure>
+  <figure>
+    <img src="screenshots/workstation.png" alt="Hacker.exe workstation" />
+    <figcaption><b>Figure 4.</b> The workstation: multiple terminal windows, mission control, network status, system telemetry, activity feed and operator profile.</figcaption>
+  </figure>
+</div>
+
+<!-- ============================ 10 BACKEND ============================ -->
+<div class="section-block newpage">
+  <h1 class="section"><span class="num">10</span>Backend architecture and data model</h1>
+
+  <p class="lead">The API is optional by design. The client is a complete game on its own; the server exists so that a deployed instance can offer accounts, cross-device saves and a leaderboard backed by a database rather than a fixture.</p>
+
+  <h2>10.1 Request lifecycle</h2>
+  <figure>
+    <svg class="diagram" viewBox="0 0 760 150" xmlns="http://www.w3.org/2000/svg" font-family="Segoe UI, Arial" font-size="10">
+      <defs><marker id="arw3" markerWidth="9" markerHeight="9" refX="7" refY="3" orient="auto"><path d="M0,0 L0,6 L7,3 z" fill="#0e7490"/></marker></defs>
+      <rect x="12" y="45" width="112" height="52" rx="3" fill="#eef8fc" stroke="#9fc9db"/><text x="68" y="68" text-anchor="middle" fill="#16202b">SPA</text><text x="68" y="83" text-anchor="middle" fill="#5b6b7c" font-size="8.5">Bearer token</text>
+      <rect x="148" y="45" width="112" height="52" rx="3" fill="#f8fbfd" stroke="#9fc9db"/><text x="204" y="68" text-anchor="middle" fill="#16202b">FastAPI</text><text x="204" y="83" text-anchor="middle" fill="#5b6b7c" font-size="8.5">route + schema</text>
+      <rect x="284" y="45" width="112" height="52" rx="3" fill="#f8fbfd" stroke="#9fc9db"/><text x="340" y="68" text-anchor="middle" fill="#16202b">Dependency</text><text x="340" y="83" text-anchor="middle" fill="#5b6b7c" font-size="8.5">decode JWT → user</text>
+      <rect x="420" y="45" width="112" height="52" rx="3" fill="#f8fbfd" stroke="#9fc9db"/><text x="476" y="68" text-anchor="middle" fill="#16202b">SQLAlchemy</text><text x="476" y="83" text-anchor="middle" fill="#5b6b7c" font-size="8.5">parameterised query</text>
+      <rect x="556" y="45" width="112" height="52" rx="3" fill="#f2fbf6" stroke="#bfe9d2"/><text x="612" y="68" text-anchor="middle" fill="#16202b">Database</text><text x="612" y="83" text-anchor="middle" fill="#5b6b7c" font-size="8.5">Postgres / SQLite</text>
+      <rect x="692" y="45" width="56" height="52" rx="3" fill="#fdf7ec" stroke="#f0dcb6"/><text x="720" y="75" text-anchor="middle" fill="#8a5a08" font-size="9">JSON</text>
+      <line x1="126" y1="71" x2="144" y2="71" stroke="#0e7490" stroke-width="1.4" marker-end="url(#arw3)"/>
+      <line x1="262" y1="71" x2="280" y2="71" stroke="#0e7490" stroke-width="1.4" marker-end="url(#arw3)"/>
+      <line x1="398" y1="71" x2="416" y2="71" stroke="#0e7490" stroke-width="1.4" marker-end="url(#arw3)"/>
+      <line x1="534" y1="71" x2="552" y2="71" stroke="#0e7490" stroke-width="1.4" marker-end="url(#arw3)"/>
+      <line x1="670" y1="71" x2="688" y2="71" stroke="#0e7490" stroke-width="1.4" marker-end="url(#arw3)"/>
+      <text x="340" y="126" text-anchor="middle" fill="#5b6b7c" font-size="8.6">Invalid signature, wrong issuer or expired token → 401 before any query runs</text>
+    </svg>
+    <figcaption><b>Figure 5.</b> Authentication and query path for a protected endpoint.</figcaption>
+  </figure>
+
+  <h2>10.2 API surface</h2>
+  <table>
+    <thead><tr><th style="width:12%">Method</th><th style="width:38%">Path</th><th style="width:12%">Auth</th><th>Purpose</th></tr></thead>
+    <tr><td>GET</td><td class="mono">/api/health</td><td>–</td><td>Liveness and environment.</td></tr>
+    <tr><td>POST</td><td class="mono">/api/auth/register</td><td>–</td><td>Create account, seed profile, return token.</td></tr>
+    <tr><td>POST</td><td class="mono">/api/auth/login</td><td>–</td><td>Verify password, return token.</td></tr>
+    <tr><td>GET</td><td class="mono">/api/me</td><td>Bearer</td><td>User, profile and unlocked achievements.</td></tr>
+    <tr><td>PUT</td><td class="mono">/api/progress</td><td>Bearer</td><td>Sync XP, facts, puzzles, missions, settings, achievements.</td></tr>
+    <tr><td>GET</td><td class="mono">/api/missions</td><td>–</td><td>Seeded mission catalogue.</td></tr>
+    <tr><td>GET / PUT</td><td class="mono">/api/missions/progress<br>/api/missions/{id}/progress</td><td>Bearer</td><td>Per-user mission state, upserted per mission.</td></tr>
+    <tr><td>GET / POST</td><td class="mono">/api/terminal/sessions</td><td>Bearer</td><td>List or create terminal sessions.</td></tr>
+    <tr><td>GET / POST</td><td class="mono">/api/terminal/sessions/{id}/history</td><td>Bearer</td><td>History with ownership enforcement.</td></tr>
+    <tr><td>GET</td><td class="mono">/api/achievements<br>/api/achievements/me</td><td>mixed</td><td>Catalogue and unlocked set.</td></tr>
+    <tr><td>GET</td><td class="mono">/api/challenges</td><td>–</td><td>Practice challenges.</td></tr>
+    <tr><td>POST</td><td class="mono">/api/challenges/{id}/attempt</td><td>Bearer</td><td>Validate an answer and award XP once.</td></tr>
+    <tr><td>GET</td><td class="mono">/api/networks</td><td>–</td><td>Seeded fictional topologies.</td></tr>
+    <tr><td>GET / POST</td><td class="mono">/api/reports</td><td>Bearer</td><td>Saved mission reports, scoped to the user.</td></tr>
+    <tr><td>GET</td><td class="mono">/api/leaderboard</td><td>–</td><td>Top operators by XP.</td></tr>
+    <tr><td>GET</td><td class="mono">/api/stats</td><td>–</td><td>Fictional aggregate statistics.</td></tr>
+  </table>
+
+  <h2>10.3 Schema: twelve tables</h2>
+  <table>
+    <thead><tr><th style="width:24%">Table</th><th>Purpose and key constraints</th></tr></thead>
+    <tr><td class="mono">users</td><td>Identity. Unique handle and email, indexed; PBKDF2 hash; creation timestamp. Root of all ownership cascades.</td></tr>
+    <tr><td class="mono">player_profiles</td><td>One per user (unique FK). XP, facts (JSON), solved puzzles, missions, settings, updated_at.</td></tr>
+    <tr><td class="mono">missions</td><td>Reference catalogue: id, order, title, codename, difficulty, brief, XP reward, objectives (JSON).</td></tr>
+    <tr><td class="mono">mission_progress</td><td>Per-user, per-mission state; unique (user, mission); status, completed objectives, timestamps.</td></tr>
+    <tr><td class="mono">terminal_sessions</td><td>Named sessions owned by a user with created/last-active timestamps.</td></tr>
+    <tr><td class="mono">terminal_history</td><td>Command and output per session, indexed by session and time; cascade delete from session.</td></tr>
+    <tr><td class="mono">achievements</td><td>Reference catalogue: name, description, XP, secret flag.</td></tr>
+    <tr><td class="mono">player_achievements</td><td>Join table with unique (user, achievement) and unlock timestamp.</td></tr>
+    <tr><td class="mono">challenges</td><td>Practice catalogue: kind, difficulty, prompt, payload, answer, explanation, XP.</td></tr>
+    <tr><td class="mono">challenge_attempts</td><td>Every submission with correctness and time, enabling one-time XP awards and analytics.</td></tr>
+    <tr><td class="mono">simulated_networks</td><td>Named topology documents (CIDR, description, JSON graph) for the network explorer.</td></tr>
+    <tr><td class="mono">saved_reports</td><td>Mission write-ups: title, body, findings (JSON), optional mission FK, timestamp.</td></tr>
+  </table>
+  <p>Design choices worth noting: JSON columns are used for fact arrays and topology because their shape is application-defined and read as a whole; everything relational — ownership, joins, uniqueness — is expressed with real foreign keys and constraints, so the database enforces the invariants the application relies on. Cascading deletes from <code>users</code> make account removal complete rather than leaving orphaned progress.</p>
+
+  <h2>10.4 Configuration</h2>
+  <table>
+    <thead><tr><th style="width:26%">Variable</th><th style="width:30%">Default</th><th>Meaning</th></tr></thead>
+    <tr><td class="mono">DATABASE_URL</td><td class="mono">sqlite:///./hacker.db</td><td>SQLAlchemy URL; PostgreSQL via <code>postgresql+psycopg://</code>.</td></tr>
+    <tr><td class="mono">JWT_SECRET</td><td class="mono">dev-only-change-me…</td><td>Signing key; must be replaced outside local development.</td></tr>
+    <tr><td class="mono">JWT_ALGORITHM</td><td class="mono">HS256</td><td>Token algorithm.</td></tr>
+    <tr><td class="mono">JWT_EXPIRE_MINUTES</td><td class="mono">1440</td><td>Token lifetime (24 hours).</td></tr>
+    <tr><td class="mono">FRONTEND_ORIGIN</td><td class="mono">http://localhost:5173</td><td>Allowed CORS origin.</td></tr>
+    <tr><td class="mono">ENVIRONMENT</td><td class="mono">development</td><td>Reported by the health endpoint.</td></tr>
+  </table>
+</div>
+
+<!-- ============================ 11 PERSISTENCE ============================ -->
+<div class="section-block">
+  <h1 class="section"><span class="num">11</span>Persistence, versioning and save portability</h1>
+
+  <h2>11.1 The save document</h2>
+  <pre><code>{
+  "version": 1,
+  "player":     { "handle": "ghost", "createdAt": 1730000000000, "xp": 0 },
+  "facts":      ["scan:10.0.4.0/24", "inspect:db-01"],
+  "missions":   { "m1": { "completed": true, "completedAt": 1730000000000 } },
+  "achievements": ["first-contact"],
+  "solvedPuzzles": ["m1-password"],
+  "settings":   { "sound": true, "effects": true, "crt": true,
+                  "theme": "green", "fontSize": 14 },
+  "activity":   [ { "id": "act_…", "kind": "xp", "text": "…", "at": 1730000000000 } ],
+  "stats":      { "commandsRun": 12, "puzzlesSolved": 1, "terminalsOpened": 2 },
+  "forensicsSeed": 481516234
+}</code></pre>
+
+  <h2>11.2 Merge strategy</h2>
+  <p>Loading is defensive. <code>mergeSave</code> starts from a fresh default state and overlays the stored document field by field, validating the shape of arrays and the presence of nested objects. Consequences:</p>
+  <ul>
+    <li>A save from an older version missing new fields loads with sensible defaults rather than crashing.</li>
+    <li>A corrupted or hand-edited document cannot inject an invalid array where a list is expected; unknown extra keys are harmless.</li>
+    <li>The activity log is trimmed to the most recent 80 entries on both write and load, bounding document size.</li>
+  </ul>
+  <p>The forensic seed is stored deliberately: the generated case must be identical after reload, otherwise a player could reroll a case until it was easy.</p>
+
+  <h2>11.3 Server-side progression</h2>
+  <p>The API's <code>PUT /api/progress</code> accepts the same fact set and mirrors the model in <code>player_profiles</code>. Mission status is additionally denormalised into <code>mission_progress</code> so it can be queried and constrained per user/mission. The duplication is intentional: the JSON document is the fast path for full-state sync, while the relational rows support leaderboards, analytics and per-mission queries without parsing documents.</p>
+
+  <h2>11.4 Save portability</h2>
+  <p>Settings offers a JSON export. Because the format is plain and versioned, a save can be archived, inspected, diffed or migrated. Reset preserves the current visual settings while clearing progress, which is the behaviour most players expect.</p>
+</div>
+
+<!-- ============================ 12 TESTING ============================ -->
+<div class="section-block newpage">
+  <h1 class="section"><span class="num">12</span>Testing and verification methodology</h1>
+
+  <p class="lead">The testing strategy follows the architecture: test the pure core exhaustively, test the API at the HTTP boundary, and test the browser path once, end to end. The goal was confidence in the parts that can silently be wrong — progression, ciphers, path handling and authorisation — rather than a coverage number.</p>
+
+  <h2>12.1 Unit tests — 53 across 6 files</h2>
+  <table>
+    <thead><tr><th style="width:20%">Suite</th><th style="width:9%">Tests</th><th>What it proves</th></tr></thead>
+    <tr><td class="mono">terminal.test.ts</td><td>20</td><td>Discovery gating (cannot inspect before scanning), password authentication, wrong-password rejection, decryption keys, trace prerequisites, hidden file access, tab completion, history, unknown-command rejection and metacharacter refusal.</td></tr>
+    <tr><td class="mono">crypto.test.ts</td><td>10</td><td>Cipher and codec round-trips including UTF-8 base64, strict input validation, hash-length identification, password scoring, and that each mission cipher decodes to its documented answer.</td></tr>
+    <tr><td class="mono">progression.test.ts</td><td>9</td><td>XP awarded exactly once, completion facts emitted, sequential unlocking, practice achievements, report validation, rank boundaries.</td></tr>
+    <tr><td class="mono">fs.test.ts</td><td>7</td><td>Path normalisation, traversal clamping at the root, dotfile visibility, directory creation, read-after-write consistency.</td></tr>
+    <tr><td class="mono">network.test.ts</td><td>4</td><td>Hidden hosts and edges appear only when their discovery fact exists; subnet filtering is correct.</td></tr>
+    <tr><td class="mono">forensics.test.ts</td><td>3</td><td>Same seed produces an identical case; log evidence is internally consistent; wrong findings fail and correct findings pass.</td></tr>
+  </table>
+
+  <h2>12.2 API tests — 10</h2>
+  <p>Pytest runs the FastAPI app against an isolated in-memory SQLite database created per test session. The suite covers: health, registration, duplicate registration, login success and failure, unauthenticated access returning 401, per-user isolation of progress, challenge attempt scoring with one-time XP, and private terminal history and reports.</p>
+
+  <h2>12.3 End-to-end tests — 4</h2>
+  <p>Playwright drives the real dev server in Chromium and covers the path a player actually takes:</p>
+  <ol>
+    <li>Landing renders and the fiction notice is present.</li>
+    <li>The workspace boots and the terminal accepts a command.</li>
+    <li>A mission objective completes through terminal interaction and appears as complete in the mission page.</li>
+    <li>Progress survives a page reload (localStorage persistence in a real browser).</li>
+  </ol>
+  <p>Locally the suite runs against installed Chrome via <code>PLAYWRIGHT_CHANNEL=chrome</code>; CI installs its own Chromium. This was an environment constraint (browser download blocked by DNS), not an application limitation, and is documented so the reproduction commands are honest.</p>
+
+  <h2>12.4 Verification results</h2>
+  <table>
+    <thead><tr><th style="width:34%">Check</th><th style="width:20%">Command</th><th>Result</th></tr></thead>
+    <tr><td>Strict typecheck</td><td class="mono">npx tsc --noEmit</td><td><span class="tag">pass</span> no errors</td></tr>
+    <tr><td>Unit simulation tests</td><td class="mono">npx vitest run</td><td><span class="tag">pass</span> 53/53 in 6 files</td></tr>
+    <tr><td>Production build</td><td class="mono">npm run build</td><td><span class="tag">pass</span> bundle emitted (chunk-size warning only)</td></tr>
+    <tr><td>End-to-end browser tests</td><td class="mono">PLAYWRIGHT_CHANNEL=chrome npx playwright test</td><td><span class="tag">pass</span> 4/4</td></tr>
+    <tr><td>Backend API tests</td><td class="mono">pytest backend/tests -q</td><td><span class="tag">pass</span> 10/10</td></tr>
+    <tr><td>Docker image build</td><td class="mono">docker compose build</td><td><span class="tag amber">not run</span> Docker not exercised in this environment</td></tr>
+  </table>
+
+  <div class="callout warn">
+    <span class="label">Honest verification statement</span>
+    <p>Automated checks cover types, simulation logic, HTTP behaviour and one browser happy path. The visual layout of the network, forensics and achievements pages was reviewed through screenshots rather than exhaustive click-through. Docker images and cloud deployments were configured but not built or deployed here. Those gaps are stated rather than hidden.</p>
+  </div>
+
+  <h2>12.5 Why these tests and not others</h2>
+  <p>Snapshot tests of UI markup would add churn without catching the failures that matter. Component-level tests of presentational panels would duplicate what end-to-end coverage already proves. The chosen tests target the invariants: <em>can progress be double-awarded? can the filesystem be escaped? can a cipher be wrong? can one user read another's data?</em> Those are the questions a reviewer should ask of this codebase, so those are the questions the suite answers.</p>
+</div>
+
+<!-- ============================ 13 DELIVERY ============================ -->
+<div class="section-block">
+  <h1 class="section"><span class="num">13</span>Build, deployment and operations</h1>
+
+  <h2>13.1 Local development</h2>
+  <pre><code>npm install
+npm run dev            # http://127.0.0.1:5173
+npm run typecheck
+npm test
+npm run build && npm run preview
+
+# optional API
+cd backend
+python -m venv .venv &amp;&amp; . .venv/Scripts/activate
+pip install -r requirements.txt
+uvicorn app.main:app --reload --port 8000</code></pre>
+  <p>Requirements are Node 20+ and, for the API, Python 3.11+. The frontend needs no environment variables; the backend reads configuration from the environment or a local <code>.env</code>.</p>
+
+  <h2>13.2 Container topology</h2>
+  <table>
+    <thead><tr><th style="width:22%">Service</th><th style="width:18%">Image / base</th><th>Role</th></tr></thead>
+    <tr><td>frontend</td><td>nginx on Alpine, multi-stage from Node</td><td>Serves the built SPA on port 8080, proxies <code>/api</code> to the backend, sets immutable caching for hashed assets and a no-cache rule for <code>index.html</code>.</td></tr>
+    <tr><td>api</td><td>python:3.11-slim</td><td>Uvicorn serving FastAPI; waits for the database; seeds reference data on startup.</td></tr>
+    <tr><td>db</td><td>postgres:16</td><td>Named volume for durability; healthcheck gates the API start.</td></tr>
+    <tr><td>cache (optional)</td><td>redis:7</td><td>Enabled only with the <code>cache</code> profile; present for deployments that later add rate limiting or session caching.</td></tr>
+  </table>
+  <p>The frontend image contains only static assets and nginx configuration — no secrets, no source maps. The first stage installs dependencies and builds; the final stage copies <code>dist</code>. This keeps the attack surface and image size small.</p>
+
+  <h2>13.3 CI pipeline</h2>
+  <ol>
+    <li>Checkout and Node setup with npm cache.</li>
+    <li><code>npm ci</code> — reproducible install from the lockfile.</li>
+    <li><code>npm run typecheck</code> — fails the build on any type error.</li>
+    <li><code>npm test</code> — 53 simulation tests.</li>
+    <li>Backend job: Python setup, dependency install, <code>pytest</code>.</li>
+    <li><code>npm run build</code> — proves the production bundle compiles.</li>
+    <li>Docker job: build both images to catch packaging regressions.</li>
+  </ol>
+
+  <h2>13.4 Deployment targets</h2>
+  <ul>
+    <li><strong>Vercel (frontend).</strong> <code>vercel.json</code> declares the Vite build, <code>dist</code> output, SPA routing and long-lived caching for hashed assets. Hash routing means no rewrite rules are strictly required, but SPA fallback is configured for safety.</li>
+    <li><strong>Render (API + database).</strong> <code>render.yaml</code> provisions a Python web service and a PostgreSQL instance, generates <code>JWT_SECRET</code>, wires <code>DATABASE_URL</code>, runs migrations/seed on start and sets a health check path.</li>
+    <li><strong>Any static host.</strong> Because the game is local-first and hash-routed, <code>dist</code> can be served from object storage with no server at all.</li>
+  </ul>
+
+  <h2>13.5 Operational notes</h2>
+  <table>
+    <thead><tr><th style="width:26%">Concern</th><th>Approach</th></tr></thead>
+    <tr><td>Configuration drift</td><td>All backend settings are typed and environment-driven with documented defaults; deployment descriptors are declarative and committed.</td></tr>
+    <tr><td>Schema evolution</td><td>Models are migration-ready; reference data is seeded idempotently on startup so a restart cannot duplicate catalogue rows.</td></tr>
+    <tr><td>Failure isolation</td><td>The game is fully functional with the API offline; a failed sync never blocks play.</td></tr>
+    <tr><td>Observability</td><td>Health endpoint reports environment; the API relies on platform logs; client errors surface in the console without crashing the workstation.</td></tr>
+    <tr><td>Secret handling</td><td>No secret in source or client bundle; local <code>.env</code> is ignored by git; production secrets are generated by the platform.</td></tr>
+  </table>
+</div>
+
+<!-- ============================ 14 PERF/A11Y ============================ -->
+<div class="section-block">
+  <h1 class="section"><span class="num">14</span>Performance and accessibility</h1>
+
+  <h2>14.1 Bundle strategy</h2>
+  <ul>
+    <li><strong>Route-level splitting.</strong> The landing page and the workstation do not share a chunk; Three.js is loaded only where the hero exists.</li>
+    <li><strong>Targeted imports.</strong> Only <code>d3-scale</code> and <code>d3-shape</code> are used rather than the full D3 bundle.</li>
+    <li><strong>Tree-shaken icons.</strong> Lucide icons are imported individually.</li>
+    <li><strong>No runtime CSS engine.</strong> Tailwind compiles to a static stylesheet; themes are variable swaps.</li>
+    <li><strong>Assets.</strong> No web fonts, no audio files (the unlock tone is synthesised), and screenshots live only in documentation.</li>
+  </ul>
+  <p>The production build emits a chunk-size warning for the vendor bundle. It is acknowledged rather than hidden: the largest contributors are Three.js and the flow renderer, both isolated to pages that need them. Further improvement would mean lazy-loading the flow canvas behind an intersection observer, which was not worth the interaction risk for this release.</p>
+
+  <h2>14.2 Runtime performance</h2>
+  <ul>
+    <li>Simulation functions are pure and allocation-light; a command resolves in microseconds.</li>
+    <li>Terminal output is written through xterm's buffer rather than React state, avoiding a re-render per line.</li>
+    <li>The activity log is capped at 80 entries so document size and render cost stay bounded.</li>
+    <li>Animation is limited to compositor-friendly properties (transform, opacity) and paused when hidden.</li>
+    <li>Resize handling for terminals is guarded against zero-size and disposed instances.</li>
+  </ul>
+
+  <h2>14.3 Accessibility</h2>
+  <table>
+    <thead><tr><th style="width:30%">Area</th><th>Implementation</th></tr></thead>
+    <tr><td>Keyboard operation</td><td>The terminal is fully keyboard-driven; forms and buttons use native controls; focus outlines are preserved.</td></tr>
+    <tr><td>Colour and contrast</td><td>Themes are chosen for contrast against dark panels; severity is conveyed by label and position as well as colour.</td></tr>
+    <tr><td>Motion</td><td>Effects and CRT are toggleable; transitions are short and never block input; reduced-motion is respected by the animation layer.</td></tr>
+    <tr><td>Text size</td><td>Terminal font size is adjustable in settings; prose scales with browser zoom.</td></tr>
+    <tr><td>Audio</td><td>Sound is optional and can be disabled; no information is conveyed by audio alone.</td></tr>
+    <tr><td>Responsive layout</td><td>The window manager collapses to a stacked layout below desktop width, because drag-and-resize is unsuitable on touch.</td></tr>
+  </table>
+  <p>Known gaps: the network canvas is pointer-oriented and has no keyboard alternative; the terminal is not optimised for screen readers, which is an inherent limitation of a character-grid emulator. Both are documented rather than overstated.</p>
+</div>
+
+<!-- ============================ 15 LIMITATIONS ============================ -->
+<div class="section-block newpage">
+  <h1 class="section"><span class="num">15</span>Limitations and future work</h1>
+
+  <h2>15.1 Current limitations</h2>
+  <table>
+    <thead><tr><th style="width:30%">Limitation</th><th>Impact and rationale</th></tr></thead>
+    <tr><td>Single-player, local save</td><td>Progress is per browser profile. The optional API adds accounts, but the client does not yet sync automatically on every action.</td></tr>
+    <tr><td>Fixed campaign content</td><td>Five hand-authored missions. There is a practice generator, but no procedural mission generation.</td></tr>
+    <tr><td>Simulated crypto only</td><td>Ciphers are educational, not secure primitives. This is stated in the UI and is the correct scope for the product.</td></tr>
+    <tr><td>Terminal scope</td><td>Twenty-seven commands, no pipes, redirection or scripting, by design: those are exactly the features that would create an execution surface.</td></tr>
+    <tr><td>Canvas accessibility</td><td>The topology view is not keyboard-navigable; the underlying data is available as text in the inspector.</td></tr>
+    <tr><td>Docker and cloud deploy unverified here</td><td>Configuration is complete and reviewed, but images were not built and no environment was deployed from this machine.</td></tr>
+  </table>
+
+  <h2>15.2 Future work, in priority order</h2>
+  <ol>
+    <li><strong>Automatic server sync</strong> with conflict resolution between local and remote saves, using the existing facts as the merge key.</li>
+    <li><strong>Procedural missions</strong> that reuse the seeded-generator pattern from forensics to build network scenarios, with the same deterministic grading.</li>
+    <li><strong>Deeper forensics</strong>: disk images as virtual file trees, memory artefacts, and a hypothesis board the player assembles.</li>
+    <li><strong>Co-operative rooms</strong> where two players share a topology and a report, exercising the session and ownership model already present.</li>
+    <li><strong>Accessible topology</strong>: a parallel list/tree view with full keyboard navigation.</li>
+    <li><strong>Localisation</strong>: the copy is already externalised in data modules, which makes translation tractable.</li>
+  </ol>
+
+  <h2>15.3 What would be done differently</h2>
+  <p>Two changes stand out. First, xterm could have been mounted once in a persistent layer and reused across windows, which would simplify lifecycle handling further. Second, the visual verification loop would have started earlier: several layout issues in dense panels were easier to catch from screenshots than from code review. Both are process lessons, not architectural regrets.</p>
+</div>
+
+<!-- ============================ 16 CONCLUSION ============================ -->
+<div class="section-block">
+  <h1 class="section"><span class="num">16</span>Conclusion</h1>
+
+  <p class="lead">Hacker.exe set out to answer a narrow question: can a browser hacking game feel real without ever touching a real system? The answer implemented here is yes — provided the world is a model, the interactions are computations over that model, and progress is derived from evidence.</p>
+
+  <p>The project is therefore two things at once. It is a finished product: nine screens, a terminal, five missions, two laboratories, progression, persistence, a server, containers, CI and documentation. And it is a demonstration of a method: keep the rules pure and testable, keep the presentation replaceable, keep the dangerous capability absent rather than disabled, and let a single source of truth make cheating and inconsistency structurally difficult.</p>
+
+  <p>The result behaves like a system rather than a scene. A player who types <code>scan 10.0.9.0/24</code> receives output computed from a host model that will still be there after a reload. A player who decodes a Caesar cipher performs arithmetic that the rest of the game trusts. A player who writes a correct incident report earns the fact that opens the next act. Nothing in that chain is decorative, and every link is covered by a test.</p>
+
+  <div class="callout">
+    <span class="label">Closing statement</span>
+    <p>The measure of a simulation is not how convincing its first ten seconds are, but whether it remains consistent on the hundredth command. This one does, because the fiction is implemented as data and the game is implemented as functions over that data.</p>
+  </div>
+
+  <h2>Deliverables at a glance</h2>
+  <table>
+    <thead><tr><th style="width:30%">Area</th><th>Delivered</th></tr></thead>
+    <tr><td>Game client</td><td>Nine routes, workstation window manager, five themes, CRT treatment, responsive fallback</td></tr>
+    <tr><td>Simulation</td><td>27 commands, 14 hosts, 4 subnets, virtual filesystem, 3 mission puzzles, 7 practice kinds</td></tr>
+    <tr><td>Content</td><td>5 missions, 26 objectives, 12 achievements, 7 ranks, fictional leaderboard</td></tr>
+    <tr><td>Labs</td><td>Cryptography workbench, seeded forensics lab with grading</td></tr>
+    <tr><td>Server</td><td>FastAPI, JWT, PBKDF2, 12 tables, 21 route handlers, per-user isolation</td></tr>
+    <tr><td>Delivery</td><td>Docker + Compose, nginx, GitHub Actions, Vercel, Render</td></tr>
+    <tr><td>Quality</td><td>Strict TypeScript, 53 unit tests, 10 API tests, 4 E2E tests, production build</td></tr>
+  </table>
+</div>
+
+<!-- ============================ APPENDIX A ============================ -->
+<div class="section-block newpage">
+  <h1 class="section"><span class="num">A</span>Appendix A — Terminal command reference</h1>
+
+  <table>
+    <thead><tr><th style="width:16%">Category</th><th style="width:34%">Command</th><th>Behaviour</th></tr></thead>
+    <tr><td rowspan="7">General</td><td class="mono">help [cmd]</td><td>Lists commands or explains one, including usage and examples.</td></tr>
+    <tr><td class="mono">clear</td><td>Clears the visible buffer.</td></tr>
+    <tr><td class="mono">whoami</td><td>Prints the current simulated identity.</td></tr>
+    <tr><td class="mono">date</td><td>Simulated clock, consistent within a session.</td></tr>
+    <tr><td class="mono">history</td><td>Numbered command history for this session.</td></tr>
+    <tr><td class="mono">status</td><td>XP, rank, active connections, discovered hosts.</td></tr>
+    <tr><td class="mono">exit</td><td>Closes the simulated session view.</td></tr>
+
+    <tr><td rowspan="6">Filesystem</td><td class="mono">ls [-a] [path]</td><td>Lists entries; <code>-a</code> reveals dotfiles such as <code>.ghost.key</code>.</td></tr>
+    <tr><td class="mono">cd [path]</td><td>Changes directory within the virtual tree.</td></tr>
+    <tr><td class="mono">pwd</td><td>Prints the normalised absolute path.</td></tr>
+    <tr><td class="mono">cat &lt;file&gt;</td><td>Prints file content; encrypted files require decryption first.</td></tr>
+    <tr><td class="mono">mkdir &lt;name&gt;</td><td>Creates a directory in the virtual tree.</td></tr>
+    <tr><td class="mono">tree [path]</td><td>Renders the subtree.</td></tr>
+
+    <tr><td rowspan="4">Recon</td><td class="mono">scan &lt;cidr&gt;</td><td>Enumerates a modelled subnet; adds <code>scan:&lt;cidr&gt;</code>.</td></tr>
+    <tr><td class="mono">inspect &lt;host|path&gt;</td><td>Host fingerprint or file metadata.</td></tr>
+    <tr><td class="mono">trace &lt;ip&gt;</td><td>Follows a modelled route; reveals the relay and external node.</td></tr>
+    <tr><td class="mono">logs [--net|--auth|--ghost|--all]</td><td>Reads a simulated log stream.</td></tr>
+
+    <tr><td rowspan="3">Access</td><td class="mono">connect &lt;host&gt; --password &lt;p&gt;</td><td>Authenticates against a host's modelled password.</td></tr>
+    <tr><td class="mono">disconnect</td><td>Drops the active simulated session.</td></tr>
+    <tr><td class="mono">crack &lt;target&gt;</td><td>Simulated attempt that intentionally fails and explains why brute force is the wrong approach.</td></tr>
+
+    <tr><td rowspan="2">Analysis</td><td class="mono">analyze &lt;beacon|host|file&gt;</td><td>Metadata, jitter analysis or payload inspection.</td></tr>
+    <tr><td class="mono">decrypt &lt;file&gt; &lt;key&gt;</td><td>Decrypts a sealed payload using the recovered key.</td></tr>
+
+    <tr><td rowspan="5">System</td><td class="mono">processes</td><td>Plausible simulated process table.</td></tr>
+    <tr><td class="mono">memory</td><td>Simulated memory usage summary.</td></tr>
+    <tr><td class="mono">uptime</td><td>Simulated session uptime.</td></tr>
+    <tr><td class="mono">neofetch</td><td>Operator banner with rank and statistics.</td></tr>
+    <tr><td class="mono">theme &lt;name&gt;</td><td>Switches accent theme from the terminal.</td></tr>
+  </table>
+
+  <h3>Editing and completion</h3>
+  <table>
+    <thead><tr><th style="width:26%">Key</th><th>Action</th></tr></thead>
+    <tr><td class="mono">Tab</td><td>Complete command, path, discovered host, log source or theme.</td></tr>
+    <tr><td class="mono">↑ / ↓</td><td>Walk session history.</td></tr>
+    <tr><td class="mono">Ctrl+C</td><td>Cancel the current line.</td></tr>
+    <tr><td class="mono">Ctrl+L</td><td>Clear the screen.</td></tr>
+    <tr><td class="mono">Enter</td><td>Execute.</td></tr>
+  </table>
+
+  <div class="callout warn">
+    <span class="label">Rejected input</span>
+    <p>Any line containing <code>;</code>, <code>&amp;</code>, <code>|</code>, <code>&gt;</code>, <code>&lt;</code>, <code>$</code> or a backtick is refused before parsing. Unknown commands return <em>command not found</em>. Unmodelled subnets are refused by <code>scan</code>. Nothing is forwarded anywhere.</p>
+  </div>
+</div>
+
+<!-- ============================ APPENDIX B ============================ -->
+<div class="section-block">
+  <h1 class="section"><span class="num">B</span>Appendix B — Mission walkthrough</h1>
+  <p class="small">Spoilers. This appendix exists so a reviewer can complete the campaign and verify the implementation, not as in-game help.</p>
+
+  <h2>Mission 1 — The Forgotten Server (COLD BOOT)</h2>
+  <ol>
+    <li><code>scan 10.0.4.0/24</code> → perimeter map; objective 1.</li>
+    <li><code>cat /home/ghost/notes.txt</code> and <code>cat /etc/recovery.notice</code> → the shift-4 hint.</li>
+    <li><code>inspect db-01</code> → services, including PostgreSQL on 5432.</li>
+    <li>Open the Cipher Lab and decode the shift-4 Caesar cipher → <code>NEBULA-7</code>; puzzle objective.</li>
+    <li><code>connect db-01 --password NEBULA-7</code> → access objective.</li>
+    <li>Submit the report with <strong>5432</strong> → mission complete.</li>
+  </ol>
+
+  <h2>Mission 2 — The Encrypted Archive (SEALED ROOM)</h2>
+  <ol>
+    <li><code>ls /var/vault</code>, then <code>cat /var/vault/README.md</code>.</li>
+    <li><code>analyze /var/vault/archive.enc</code> → metadata objective.</li>
+    <li><code>cat /var/vault/key.b64</code>, decode as base64 → <code>vault-key-7781</code>.</li>
+    <li><code>decrypt /var/vault/archive.enc vault-key-7781</code> → memo printed.</li>
+    <li>Submit <strong>172.31.9.13</strong> from the memo → complete.</li>
+  </ol>
+
+  <h2>Mission 3 — Operation Ghost Signal (DEAD AIR)</h2>
+  <ol>
+    <li><code>scan 10.0.9.0/24</code>, then <code>logs --net</code>.</li>
+    <li><code>analyze beacon</code> → jitter and destination.</li>
+    <li><code>trace 172.31.9.13</code> → reveals <code>ghost-relay</code> and the external node.</li>
+    <li><code>inspect ghost-relay</code> → services and the covert-channel note.</li>
+    <li>Submit <strong>8443</strong> → complete.</li>
+  </ol>
+
+  <h2>Mission 4 — Digital Forensics (COLD TRAIL)</h2>
+  <ol>
+    <li><code>logs --auth</code> → note the repeated failures from 10.0.4.99.</li>
+    <li>Open the Forensics Lab; identify the attacker source.</li>
+    <li>Choose the <code>useradd</code> event as persistence; submit the finding.</li>
+    <li>Rebuild the timeline in order → timeline objective.</li>
+    <li>Submit <strong>10.0.4.99</strong> → complete. Mirror-core becomes visible.</li>
+  </ol>
+
+  <h2>Mission 5 — The Final Protocol (GHOST PROTOCOL)</h2>
+  <ol>
+    <li>Complete missions 1–4 → prior-protocol objective.</li>
+    <li><code>scan 10.0.0.0/24</code>, <code>inspect core-01</code>.</li>
+    <li>Decode the Vigenère cipher with key <code>ghost</code> → <code>PHANTOM-PROTOCOL</code>.</li>
+    <li><code>decrypt /ghost/final.vault PHANTOM-PROTOCOL</code>.</li>
+    <li>Submit <strong>core-01</strong> → campaign complete.</li>
+  </ol>
+
+  <h3>Credential summary (fictional)</h3>
+  <table>
+    <thead><tr><th>Secret</th><th>Value</th><th>Origin</th></tr></thead>
+    <tr><td>db-01 recovery phrase</td><td class="mono">NEBULA-7</td><td>Caesar shift 4</td></tr>
+    <tr><td>Archive key</td><td class="mono">vault-key-7781</td><td>base64 in <code>key.b64</code></td></tr>
+    <tr><td>Final passphrase</td><td class="mono">PHANTOM-PROTOCOL</td><td>Vigenère, key <code>ghost</code></td></tr>
+  </table>
+</div>
+
+<!-- ============================ APPENDIX C ============================ -->
+<div class="section-block">
+  <h1 class="section"><span class="num">C</span>Appendix C — Project structure</h1>
+
+  <pre><code>hacker-exe/
+├─ src/
+│  ├─ sim/                     pure simulation core
+│  │  ├─ terminal.ts           1,179 lines — allowlisted interpreter, parser, completion
+│  │  ├─ fs.ts                 398 — virtual filesystem, seeded narrative files
+│  │  ├─ network.ts            314 — 14 hosts, 4 subnets, visibility rules, edges
+│  │  ├─ crypto.ts             408 — ciphers, codecs, hashes, puzzles, challenges
+│  │  ├─ missions.ts           239 — 5 missions, objectives, reports, unlock logic
+│  │  ├─ forensics.ts          217 — seeded incident generator and grading
+│  │  ├─ engine.ts             215 — fact → objective → mission → achievement resolution
+│  │  ├─ achievements.ts       128 — 12 predicates, 2 secret
+│  │  ├─ progression.ts         56 — ranks, levels, progress bars
+│  │  └─ leaderboard.ts         43 — fictional rivals
+│  ├─ state/game.tsx           154 — context, localStorage, theming, audio
+│  ├─ components/              terminal pane, window manager, topology, sparkline,
+│  │                           Three.js scene, effects, UI primitives
+│  ├─ pages/                   9 routes (landing, dashboard, workspace, missions,
+│  │                           network, crypto, forensics, achievements, settings)
+│  └─ lib/                     types, random, sound, formatting
+├─ tests/                      6 Vitest suites, 53 tests
+├─ e2e/                        Playwright gameplay spec, 4 tests
+├─ backend/
+│  ├─ app/                     main, models, schemas, security, seed, database, config
+│  └─ tests/                   Pytest API suite, 10 tests
+├─ docs/                       screenshots + this document
+├─ Dockerfile, docker-compose.yml, nginx.conf
+├─ .github/workflows/ci.yml
+├─ vercel.json, render.yaml
+└─ README.md</code></pre>
+
+  <h2>Module responsibilities in one line each</h2>
+  <table>
+    <thead><tr><th style="width:26%">Module</th><th>Responsibility</th></tr></thead>
+    <tr><td class="mono">engine.ts</td><td>Single authority for XP, mission completion and achievements; pure and idempotent.</td></tr>
+    <tr><td class="mono">terminal.ts</td><td>Turns text into validated actions and facts; never executes host commands.</td></tr>
+    <tr><td class="mono">fs.ts</td><td>Owns the virtual tree and clamps all paths to the simulation root.</td></tr>
+    <tr><td class="mono">network.ts</td><td>Owns hosts, services and discovery visibility; scan filters it.</td></tr>
+    <tr><td class="mono">crypto.ts</td><td>Implements every cipher, codec, hash heuristic and puzzle.</td></tr>
+    <tr><td class="mono">forensics.ts</td><td>Generates deterministic incidents and grades two-field findings.</td></tr>
+    <tr><td class="mono">missions.ts</td><td>Declares objectives as fact requirements; computes views and unlocks.</td></tr>
+    <tr><td class="mono">progression.ts</td><td>Maps XP to ranks and levels without side effects.</td></tr>
+    <tr><td class="mono">achievements.ts</td><td>Predicates over state; adding one needs no engine change.</td></tr>
+    <tr><td class="mono">game.tsx</td><td>The only place that persists, themes or plays sound.</td></tr>
+    <tr><td class="mono">backend/main.py</td><td>HTTP boundary, authentication dependency, per-user scoping, seed on startup.</td></tr>
+  </table>
+</div>
+
+<!-- ============================ APPENDIX D ============================ -->
+<div class="section-block">
+  <h1 class="section"><span class="num">D</span>Appendix D — Reproduction commands</h1>
+
+  <h2>Frontend</h2>
+  <pre><code>npm install
+npx tsc --noEmit                                  # strict typecheck
+npx vitest run                                    # 53 unit tests
+npm run build                                     # production bundle
+npm run dev                                       # http://127.0.0.1:5173
+
+PLAYWRIGHT_CHANNEL=chrome npx playwright test     # 4 E2E tests against installed Chrome
+npx playwright install chromium                   # alternative: download Chromium</code></pre>
+
+  <h2>Backend</h2>
+  <pre><code>cd backend
+python -m venv .venv
+. .venv/Scripts/activate            # Windows Git Bash; POSIX: source .venv/bin/activate
+pip install -r requirements.txt
+python -m pytest tests -q           # 10 API tests, isolated in-memory DB
+uvicorn app.main:app --reload --port 8000
+# OpenAPI documentation: http://127.0.0.1:8000/docs</code></pre>
+
+  <h2>Containers</h2>
+  <pre><code>docker compose up --build
+# frontend  http://localhost:8080
+# api       http://localhost:8000/api/health
+# postgres  internal, named volume
+
+docker compose --profile cache up --build   # optional Redis</code></pre>
+
+  <h2>Resetting progress</h2>
+  <pre><code># In the app: Settings → Reset progress
+# Or in the browser console:
+localStorage.removeItem('hacker.exe.save.v1')</code></pre>
+
+  <h2>Generating this PDF</h2>
+  <pre><code># Source: docs/documentation.html
+# Render with headless Chrome:
+"/c/Program Files/Google/Chrome/Application/chrome.exe" \
+  --headless --disable-gpu --no-pdf-header-footer \
+  --print-to-pdf="docs/Hacker-EXE-Complete-Documentation.pdf" \
+  "file:///C:/Users/&lt;you&gt;/Desktop/Hacker/docs/documentation.html"</code></pre>
+
+  <div class="callout">
+    <span class="label">Repository note</span>
+    <p>This document is generated from <code>docs/documentation.html</code>, which is committed alongside the PDF so the documentation can be edited and re-rendered without a proprietary toolchain. All figures and tables are vector or CSS, so the output stays sharp at print resolution.</p>
+  </div>
+
+  <h3>Further reading inside the repository</h3>
+  <ul>
+    <li><code>README.md</code> — quick start, API table, deployment and testing summary.</li>
+    <li>The module headers in <code>terminal.ts</code>, <code>engine.ts</code> and <code>crypto.ts</code> document their contracts in place.</li>
+    <li><code>docs/screenshots/</code> — full-resolution captures used in this report.</li>
+  </ul>
+
+  <p class="small" style="margin-top:8mm; border-top:1px solid #d8e2ec; padding-top:3mm;">
+    Hacker.exe — Complete Technical Documentation · Version 1.0 · December 2026.<br>
+    All hosts, addresses, credentials, logs and incidents in this project are fictional. The application performs no real scanning, exploitation, credential collection or host interaction.
+  </p>
+</div>
+
+</body>
+</html>
