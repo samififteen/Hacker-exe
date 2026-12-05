@@ -18,12 +18,14 @@ export default defineConfig({
     sourcemap: false,
     rollupOptions: {
       output: {
-        manualChunks: {
-          react: ['react', 'react-dom', 'react-router-dom'],
-          three: ['three'],
-          terminal: ['@xterm/xterm', '@xterm/addon-fit'],
-          flow: ['@xyflow/react'],
-          motion: ['framer-motion'],
+        manualChunks(id: string) {
+          if (!id.includes('node_modules')) return
+          if (id.includes('three')) return 'three'
+          if (id.includes('@xterm')) return 'terminal'
+          if (id.includes('@xyflow')) return 'flow'
+          if (id.includes('framer-motion')) return 'motion'
+          if (id.includes('react-router') || id.includes('/react/') || id.includes('react-dom') || id.includes('scheduler')) return 'react'
+          return
         },
       },
     },
