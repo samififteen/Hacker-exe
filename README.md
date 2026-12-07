@@ -5,11 +5,15 @@
 **A cinematic hacking simulation you can actually play.** A fictional network, a real command interpreter, five chained missions — and no harm to any real machine.
 
 [![TypeScript](https://img.shields.io/badge/TypeScript-strict-3178C6?logo=typescript&logoColor=white)](tsconfig.json)
-[![React](https://img.shields.io/badge/React-18-61DAFB?logo=react&logoColor=black)](package.json)
-[![Vite](https://img.shields.io/badge/Vite-5-646CFF?logo=vite&logoColor=white)](vite.config.ts)
+[![React](https://img.shields.io/badge/React-19-61DAFB?logo=react&logoColor=black)](package.json)
+[![Vite](https://img.shields.io/badge/Vite-8-646CFF?logo=vite&logoColor=white)](vite.config.ts)
 [![Tests](https://img.shields.io/badge/tests-63%20passing-2ea44f)](tests)
 [![License](https://img.shields.io/badge/license-MIT-blue)](LICENSE)
 [![PRs welcome](https://img.shields.io/badge/PRs-welcome-brightgreen)](CONTRIBUTING.md)
+
+### [▶ Play it live → hacker-exe.vercel.app](https://hacker-exe.vercel.app/)
+
+No install, no sign-up — the whole simulation runs in the browser.
 
 [Quick start](#quick-start) · [Technical documentation](docs/Hacker-EXE-Complete-Documentation.pdf) · [Walkthrough (spoilers)](docs/Hacker-EXE-Walkthrough-Guide.pdf) · [Screens](#screens)
 
@@ -154,8 +158,8 @@ Set a real `JWT_SECRET` in the environment or a `.env` file next to `docker-comp
 
 ## Deployment
 
-- **Frontend — Vercel:** import the repository; `vercel.json` sets the Vite build, output directory and asset caching. No environment variables required.
-- **Backend — Render:** `render.yaml` provisions the Python service and PostgreSQL database, generates `JWT_SECRET` and wires `DATABASE_URL`. Set `FRONTEND_ORIGIN` to your deployed frontend origin.
+- **Frontend — Vercel (live at <https://hacker-exe.vercel.app/>):** import the repository; `vercel.json` sets the Vite build, output directory and asset caching. No environment variables required, because the game needs no server. The hash router means deep links such as `/#/workspace` work on plain static hosting.
+- **Backend — Render (optional):** the deployed frontend is fully self-contained and never calls the API; this service exists only for deployments that want server-side accounts and progress sync. `render.yaml` provisions the Python service and PostgreSQL database, generates `JWT_SECRET` and wires `DATABASE_URL`. Set `FRONTEND_ORIGIN` to your deployed frontend origin (`https://hacker-exe.vercel.app`) or CORS will reject browser requests.
 - **CI:** `.github/workflows/ci.yml` typechecks and tests the frontend, runs backend API tests, builds the production bundle and both Docker images.
 
 ## Testing
